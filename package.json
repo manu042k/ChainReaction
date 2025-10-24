@@ -2,6 +2,7 @@
   "name": "chainreaction",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -23,6 +24,7 @@
     "socket.io-client": "^4.8.1"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@prisma/client": "^6.18.0",
     "@tailwindcss/postcss": "^4",
     "@types/express": "^5.0.4",

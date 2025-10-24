@@ -237,7 +237,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-semibold mb-2">Strategic Depth</h3>
               <p className="text-muted-foreground">
-                Plan your moves carefully and anticipate your opponent's
+                Plan your moves carefully and anticipate your opponent&apos;s
                 strategy to win.
               </p>
             </div>
