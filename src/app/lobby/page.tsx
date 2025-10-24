@@ -149,7 +149,8 @@ export default function Lobby() {
             <div className="text-center mb-6">
               <h2 className="text-3xl font-bold mb-2">🚧 Coming Soon</h2>
               <p className="text-muted-foreground">
-                We're working hard to bring you the best multiplayer experience!
+                We&apos;re working hard to bring you the best multiplayer
+                experience!
               </p>
             </div>
             <div className="grid md:grid-cols-2 gap-6">
