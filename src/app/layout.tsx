@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import AuthProvider from "@/components/AuthProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chain Reaction Game",
+  title: "Chain Reaction Online",
   description:
-    "Experience the thrill of chain reactions in this exciting multiplayer strategy game. Create explosive combinations and dominate the board!",
+    "Play Chain Reaction with friends in real time — free and fun! Multiplayer version of the classic chain explosion board game.",
   keywords: [
     "chain reaction",
     "game",
@@ -23,6 +24,8 @@ export const metadata: Metadata = {
     "strategy",
     "explosive",
     "fun",
+    "online",
+    "real-time",
   ],
   authors: [{ name: "Chain Reaction Team" }],
 };
@@ -32,7 +35,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -67,7 +70,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

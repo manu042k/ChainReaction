@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  /* Light mode colors */
+  /* Light mode colors - Clean black and white theme */
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #000000;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #000000;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #3b82f6;
+  --popover-foreground: #000000;
+  --primary: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #000000;
+  --muted: #f9f9f9;
+  --muted-foreground: #666666;
+  --accent: #f0f0f0;
+  --accent-foreground: #000000;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #3b82f6;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #000000;
   --radius: 0.5rem;
 
-  /* Chain reaction specific colors */
-  --chain-primary: #f59e0b;
-  --chain-secondary: #ef4444;
-  --chain-accent: #10b981;
-  --chain-warning: #f59e0b;
-  --chain-success: #10b981;
-  --chain-danger: #ef4444;
-  --chain-info: #3b82f6;
+  /* Chain reaction specific colors - Gaming focused */
+  --chain-primary: #000000;
+  --chain-secondary: #dc2626;
+  --chain-accent: #16a34a;
+  --chain-warning: #d97706;
+  --chain-success: #16a34a;
+  --chain-danger: #dc2626;
+  --chain-info: #2563eb;
 }
 
 @theme inline {
@@ -67,97 +67,97 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Dark mode colors */
-    --background: #0f172a;
-    --foreground: #f8fafc;
-    --card: #1e293b;
-    --card-foreground: #f8fafc;
-    --popover: #1e293b;
-    --popover-foreground: #f8fafc;
-    --primary: #60a5fa;
-    --primary-foreground: #0f172a;
-    --secondary: #334155;
-    --secondary-foreground: #f8fafc;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
-    --accent: #334155;
-    --accent-foreground: #f8fafc;
-    --destructive: #f87171;
-    --destructive-foreground: #0f172a;
-    --border: #334155;
-    --input: #334155;
-    --ring: #60a5fa;
+    /* Dark mode colors - Pure black and white gaming theme */
+    --background: #000000;
+    --foreground: #ffffff;
+    --card: #111111;
+    --card-foreground: #ffffff;
+    --popover: #111111;
+    --popover-foreground: #ffffff;
+    --primary: #ffffff;
+    --primary-foreground: #000000;
+    --secondary: #1a1a1a;
+    --secondary-foreground: #ffffff;
+    --muted: #0a0a0a;
+    --muted-foreground: #999999;
+    --accent: #1a1a1a;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #333333;
+    --input: #333333;
+    --ring: #ffffff;
 
-    /* Chain reaction specific colors for dark mode */
-    --chain-primary: #fbbf24;
-    --chain-secondary: #f87171;
-    --chain-accent: #34d399;
-    --chain-warning: #fbbf24;
-    --chain-success: #34d399;
-    --chain-danger: #f87171;
-    --chain-info: #60a5fa;
+    /* Chain reaction specific colors for dark mode - Gaming focused */
+    --chain-primary: #ffffff;
+    --chain-secondary: #ef4444;
+    --chain-accent: #22c55e;
+    --chain-warning: #f59e0b;
+    --chain-success: #22c55e;
+    --chain-danger: #ef4444;
+    --chain-info: #3b82f6;
   }
 }
 
 /* Dark mode class override */
 .dark,
 [data-theme="dark"] {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card: #1e293b;
-  --card-foreground: #f8fafc;
-  --popover: #1e293b;
-  --popover-foreground: #f8fafc;
-  --primary: #60a5fa;
-  --primary-foreground: #0f172a;
-  --secondary: #334155;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #334155;
-  --accent-foreground: #f8fafc;
-  --destructive: #f87171;
-  --destructive-foreground: #0f172a;
-  --border: #334155;
-  --input: #334155;
-  --ring: #60a5fa;
-  --chain-primary: #fbbf24;
-  --chain-secondary: #f87171;
-  --chain-accent: #34d399;
-  --chain-warning: #fbbf24;
-  --chain-success: #34d399;
-  --chain-danger: #f87171;
-  --chain-info: #60a5fa;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #0a0a0a;
+  --muted-foreground: #999999;
+  --accent: #1a1a1a;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #333333;
+  --input: #333333;
+  --ring: #ffffff;
+  --chain-primary: #ffffff;
+  --chain-secondary: #ef4444;
+  --chain-accent: #22c55e;
+  --chain-warning: #f59e0b;
+  --chain-success: #22c55e;
+  --chain-danger: #ef4444;
+  --chain-info: #3b82f6;
 }
 
 /* Light mode explicit override */
 [data-theme="light"] {
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #000000;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #000000;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #3b82f6;
+  --popover-foreground: #000000;
+  --primary: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #000000;
+  --muted: #f9f9f9;
+  --muted-foreground: #666666;
+  --accent: #f0f0f0;
+  --accent-foreground: #000000;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #3b82f6;
-  --chain-primary: #f59e0b;
-  --chain-secondary: #ef4444;
-  --chain-accent: #10b981;
-  --chain-warning: #f59e0b;
-  --chain-success: #10b981;
-  --chain-danger: #ef4444;
-  --chain-info: #3b82f6;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #000000;
+  --chain-primary: #000000;
+  --chain-secondary: #dc2626;
+  --chain-accent: #16a34a;
+  --chain-warning: #d97706;
+  --chain-success: #16a34a;
+  --chain-danger: #dc2626;
+  --chain-info: #2563eb;
 }
 
 * {
@@ -235,6 +235,35 @@ body {
   }
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
 .animate-pulse-chain {
   animation: pulse-chain 2s infinite;
 }
@@ -247,27 +276,79 @@ body {
   animation: ripple 0.6s ease-out forwards;
 }
 
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
 /* Focus styles */
 .focus-ring {
   @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
 }
 
-/* Button styles */
+/* Button styles with enhanced effects */
 .btn-primary {
-  @apply bg-primary text-primary-foreground hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background rounded-md px-4 py-2 font-medium transition-colors;
+  @apply bg-primary text-primary-foreground hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background rounded-lg px-6 py-3 font-medium transition-all duration-300 ease-out;
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+  transform: translateY(0);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px 0 rgba(0, 0, 0, 0.15);
 }
 
 .btn-secondary {
-  @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background rounded-md px-4 py-2 font-medium transition-colors;
+  @apply bg-secondary/80 text-secondary-foreground hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background rounded-lg px-6 py-3 font-medium transition-all duration-300 ease-out;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.05);
+  transform: translateY(0);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px 0 rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(15px);
 }
 
 .btn-destructive {
-  @apply bg-destructive text-destructive-foreground hover:bg-destructive/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background rounded-md px-4 py-2 font-medium transition-colors;
+  @apply bg-destructive text-destructive-foreground hover:bg-destructive/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background rounded-lg px-6 py-3 font-medium transition-all duration-300 ease-out;
+  box-shadow: 0 4px 14px 0 rgba(220, 38, 38, 0.2);
+  transform: translateY(0);
 }
 
-/* Card styles */
+.btn-destructive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px 0 rgba(220, 38, 38, 0.3);
+}
+
+/* Card styles with glassmorphism */
 .card {
-  @apply bg-card text-card-foreground rounded-lg border shadow-sm;
+  @apply bg-card/80 text-card-foreground rounded-xl border border-white/10 shadow-lg;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(25px);
 }
 
 .card-header {
@@ -280,4 +361,19 @@ body {
 
 .card-footer {
   @apply flex items-center p-6 pt-0;
+}
+
+/* Glassmorphism utility classes */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
 }
