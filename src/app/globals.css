@@ -377,3 +377,67 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
 }
+
+/* Header specific improvements */
+.header-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+.header-gradient-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+}
+
+/* Compact button styles for header */
+.btn-compact {
+  @apply px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200;
+}
+
+.btn-compact-primary {
+  @apply px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200 bg-primary text-primary-foreground hover:bg-primary/90;
+}
+
+.btn-compact-secondary {
+  @apply px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200 bg-secondary/80 text-secondary-foreground hover:bg-secondary/90;
+}
+
+/* Mobile menu improvements */
+@media (max-width: 768px) {
+  .header-mobile {
+    padding: 0 1rem;
+  }
+
+  .header-brand-text {
+    font-size: 1rem;
+  }
+
+  .header-subtitle {
+    display: none;
+  }
+}
+
+/* Dynamic dropdown sizing */
+.dropdown-dynamic {
+  width: max-content;
+  min-width: 12rem;
+  max-width: 20rem;
+}
+
+.dropdown-dynamic .user-info {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-dynamic .user-email {
+  word-break: break-all;
+  white-space: normal;
+  line-height: 1.2;
+}

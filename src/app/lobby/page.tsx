@@ -3,6 +3,7 @@
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import Header from "@/components/Header";
 
 export default function Lobby() {
   const { data: session, status } = useSession();
@@ -59,28 +60,35 @@ export default function Lobby() {
         style={{ animationDelay: "0.5s" }}
       ></div>
 
+      {/* Header */}
+      <Header />
+
       <div className="container mx-auto px-4 py-16 relative z-10">
-        <div className="text-center space-y-12">
-          <div className="space-y-4">
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
-              <span className="bg-gradient-to-r from-foreground via-chain-secondary to-chain-accent bg-clip-text text-transparent">
-                Welcome to the Lobby
-              </span>
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Hello{" "}
-              <span className="font-semibold text-foreground">
-                {session.user?.name}
-              </span>
-              ! Get ready for epic chain reaction battles with friends.
-            </p>
+        <div className="space-y-16">
+          {/* Welcome Section */}
+          <div className="text-center space-y-6">
+            <div className="space-y-4">
+              <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
+                <span className="bg-gradient-to-r from-foreground via-chain-secondary to-chain-accent bg-clip-text text-transparent">
+                  Game Lobby
+                </span>
+              </h1>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                Welcome back,{" "}
+                <span className="font-semibold text-foreground">
+                  {session.user?.name}
+                </span>
+                ! Ready for some epic chain reaction battles?
+              </p>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <div className="card p-8 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-chain-primary/10 flex items-center justify-center group-hover:bg-chain-primary/20 transition-colors duration-300">
+          {/* Quick Actions */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <div className="card p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group cursor-pointer">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-r from-chain-primary/20 to-chain-primary/10 flex items-center justify-center group-hover:from-chain-primary/30 group-hover:to-chain-primary/20 transition-all duration-300">
                 <svg
-                  className="w-8 h-8 text-chain-primary"
+                  className="w-7 h-7 text-chain-primary"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -93,17 +101,16 @@ export default function Lobby() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Create Room</h3>
-              <p className="text-muted-foreground">
-                Start a new game and invite friends to join your chain reaction
-                battle.
+              <h3 className="text-lg font-semibold mb-2">Create Room</h3>
+              <p className="text-sm text-muted-foreground">
+                Start a new game and invite friends
               </p>
             </div>
 
-            <div className="card p-8 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-chain-secondary/10 flex items-center justify-center group-hover:bg-chain-secondary/20 transition-colors duration-300">
+            <div className="card p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group cursor-pointer">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-r from-chain-secondary/20 to-chain-secondary/10 flex items-center justify-center group-hover:from-chain-secondary/30 group-hover:to-chain-secondary/20 transition-all duration-300">
                 <svg
-                  className="w-8 h-8 text-chain-secondary"
+                  className="w-7 h-7 text-chain-secondary"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -116,16 +123,16 @@ export default function Lobby() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Join Room</h3>
-              <p className="text-muted-foreground">
-                Enter a room code to join an existing game with other players.
+              <h3 className="text-lg font-semibold mb-2">Join Room</h3>
+              <p className="text-sm text-muted-foreground">
+                Enter a room code to join
               </p>
             </div>
 
-            <div className="card p-8 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-chain-accent/10 flex items-center justify-center group-hover:bg-chain-accent/20 transition-colors duration-300">
+            <div className="card p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group cursor-pointer">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-r from-chain-accent/20 to-chain-accent/10 flex items-center justify-center group-hover:from-chain-accent/30 group-hover:to-chain-accent/20 transition-all duration-300">
                 <svg
-                  className="w-8 h-8 text-chain-accent"
+                  className="w-7 h-7 text-chain-accent"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -138,57 +145,166 @@ export default function Lobby() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Statistics</h3>
-              <p className="text-muted-foreground">
-                View your game history, wins, and performance metrics.
+              <h3 className="text-lg font-semibold mb-2">Statistics</h3>
+              <p className="text-sm text-muted-foreground">
+                View your game history
+              </p>
+            </div>
+
+            <div className="card p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group cursor-pointer">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-r from-chain-warning/20 to-chain-warning/10 flex items-center justify-center group-hover:from-chain-warning/30 group-hover:to-chain-warning/20 transition-all duration-300">
+                <svg
+                  className="w-7 h-7 text-chain-warning"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Settings</h3>
+              <p className="text-sm text-muted-foreground">
+                Customize your experience
               </p>
             </div>
           </div>
 
-          <div className="card p-8 max-w-2xl mx-auto">
-            <div className="text-center mb-6">
-              <h2 className="text-3xl font-bold mb-2">🚧 Coming Soon</h2>
-              <p className="text-muted-foreground">
-                We&apos;re working hard to bring you the best multiplayer
-                experience!
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-3">
-                <h3 className="font-semibold text-foreground">Game Features</h3>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-chain-primary rounded-full"></div>
-                    <span>Create or join game rooms</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-chain-secondary rounded-full"></div>
-                    <span>Real-time multiplayer gameplay</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-chain-accent rounded-full"></div>
-                    <span>Voice chat integration</span>
-                  </li>
-                </ul>
+          {/* Active Rooms Section */}
+          <div className="max-w-4xl mx-auto">
+            <div className="card p-8">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl font-bold mb-2">
+                  🎮 Active Game Rooms
+                </h2>
+                <p className="text-muted-foreground">
+                  Join ongoing games or create your own
+                </p>
               </div>
-              <div className="space-y-3">
-                <h3 className="font-semibold text-foreground">
-                  Player Features
-                </h3>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-chain-warning rounded-full"></div>
-                    <span>Player statistics & leaderboards</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-chain-success rounded-full"></div>
-                    <span>Custom game settings</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-chain-info rounded-full"></div>
-                    <span>Spectator mode</span>
-                  </li>
-                </ul>
+
+              <div className="grid gap-4 mb-8">
+                {/* Sample room cards */}
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-lg border border-white/10 hover:bg-secondary/50 transition-colors duration-200">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-r from-chain-primary to-chain-secondary flex items-center justify-center text-white font-bold">
+                      CR
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">Chain Reaction Pro</h3>
+                      <p className="text-sm text-muted-foreground">
+                        3/4 players • 2 minutes ago
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="flex -space-x-2">
+                      <div className="w-6 h-6 rounded-full bg-chain-primary border-2 border-background"></div>
+                      <div className="w-6 h-6 rounded-full bg-chain-secondary border-2 border-background"></div>
+                      <div className="w-6 h-6 rounded-full bg-chain-accent border-2 border-background"></div>
+                    </div>
+                    <button className="btn-primary text-sm px-4 py-2">
+                      Join
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-lg border border-white/10 hover:bg-secondary/50 transition-colors duration-200">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-r from-chain-warning to-chain-success flex items-center justify-center text-white font-bold">
+                      EX
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">Explosion Masters</h3>
+                      <p className="text-sm text-muted-foreground">
+                        2/4 players • 5 minutes ago
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="flex -space-x-2">
+                      <div className="w-6 h-6 rounded-full bg-chain-warning border-2 border-background"></div>
+                      <div className="w-6 h-6 rounded-full bg-chain-success border-2 border-background"></div>
+                    </div>
+                    <button className="btn-primary text-sm px-4 py-2">
+                      Join
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-center">
+                <button className="btn-primary">Create New Room</button>
+              </div>
+            </div>
+          </div>
+
+          {/* Coming Soon Features */}
+          <div className="max-w-4xl mx-auto">
+            <div className="card p-8">
+              <div className="text-center mb-6">
+                <h2 className="text-2xl font-bold mb-2">🚧 Coming Soon</h2>
+                <p className="text-muted-foreground">
+                  We&apos;re working hard to bring you the best multiplayer
+                  experience!
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-foreground text-lg">
+                    Game Features
+                  </h3>
+                  <ul className="space-y-3 text-muted-foreground">
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-primary rounded-full"></div>
+                      <span>Real-time multiplayer gameplay</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-secondary rounded-full"></div>
+                      <span>Voice chat integration</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-accent rounded-full"></div>
+                      <span>Custom game settings</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-warning rounded-full"></div>
+                      <span>Spectator mode</span>
+                    </li>
+                  </ul>
+                </div>
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-foreground text-lg">
+                    Player Features
+                  </h3>
+                  <ul className="space-y-3 text-muted-foreground">
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-success rounded-full"></div>
+                      <span>Player statistics & leaderboards</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-info rounded-full"></div>
+                      <span>Friend system & invitations</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-danger rounded-full"></div>
+                      <span>Tournament mode</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-chain-primary rounded-full"></div>
+                      <span>Replay system</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
