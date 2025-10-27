@@ -1,11 +1,18 @@
 "use client";
 
-import React, { createContext, useContext, useRef, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useRef,
+  useEffect,
+  useState,
+} from "react";
 
 interface SoundManagerContextType {
   playExplosion: () => void;
   playChainReaction: () => void;
   playWin: () => void;
+  playClick: () => void;
   setVolume: (volume: number) => void;
   isMuted: boolean;
   toggleMute: () => void;
@@ -33,8 +40,9 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
   const explosionAudioRef = useRef<HTMLAudioElement | null>(null);
   const chainReactionAudioRef = useRef<HTMLAudioElement | null>(null);
   const winAudioRef = useRef<HTMLAudioElement | null>(null);
+  const clickAudioRef = useRef<HTMLAudioElement | null>(null);
   const volumeRef = useRef<number>(0.5);
-  const isMutedRef = useRef<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(false);
 
   // Create audio elements with data URIs for simple sound effects
   useEffect(() => {
@@ -49,6 +57,10 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
     // Win sound - a celebratory sound
     winAudioRef.current = new Audio();
     winAudioRef.current.volume = volumeRef.current;
+
+    // Click sound - a short, soft click
+    clickAudioRef.current = new Audio();
+    clickAudioRef.current.volume = volumeRef.current * 0.3; // Quieter than other sounds
 
     // Generate simple sound effects using Web Audio API
     const generateExplosionSound = () => {
@@ -139,15 +151,43 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
       });
     };
 
+    // Generate click sound
+    const generateClickSound = () => {
+      const audioContext = new (window.AudioContext ||
+        (window as any).webkitAudioContext)();
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+
+      oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+      oscillator.type = "sine";
+
+      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+      gainNode.gain.linearRampToValueAtTime(
+        0.1,
+        audioContext.currentTime + 0.01
+      );
+      gainNode.gain.exponentialRampToValueAtTime(
+        0.01,
+        audioContext.currentTime + 0.1
+      );
+
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.1);
+    };
+
     // Store the sound generation functions
     (explosionAudioRef.current as any).playSound = generateExplosionSound;
     (chainReactionAudioRef.current as any).playSound =
       generateChainReactionSound;
     (winAudioRef.current as any).playSound = generateWinSound;
+    (clickAudioRef.current as any).playSound = generateClickSound;
   }, []);
 
   const playExplosion = () => {
-    if (!isMutedRef.current && explosionAudioRef.current) {
+    if (!isMuted && explosionAudioRef.current) {
       try {
         (explosionAudioRef.current as any).playSound();
       } catch (error) {
@@ -157,7 +197,7 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
   };
 
   const playChainReaction = () => {
-    if (!isMutedRef.current && chainReactionAudioRef.current) {
+    if (!isMuted && chainReactionAudioRef.current) {
       try {
         (chainReactionAudioRef.current as any).playSound();
       } catch (error) {
@@ -167,11 +207,21 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
   };
 
   const playWin = () => {
-    if (!isMutedRef.current && winAudioRef.current) {
+    if (!isMuted && winAudioRef.current) {
       try {
         (winAudioRef.current as any).playSound();
       } catch (error) {
         console.log("Could not play win sound:", error);
+      }
+    }
+  };
+
+  const playClick = () => {
+    if (!isMuted && clickAudioRef.current) {
+      try {
+        (clickAudioRef.current as any).playSound();
+      } catch (error) {
+        console.log("Could not play click sound:", error);
       }
     }
   };
@@ -183,18 +233,21 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
     if (chainReactionAudioRef.current)
       chainReactionAudioRef.current.volume = volumeRef.current;
     if (winAudioRef.current) winAudioRef.current.volume = volumeRef.current;
+    if (clickAudioRef.current)
+      clickAudioRef.current.volume = volumeRef.current * 0.3;
   };
 
   const toggleMute = () => {
-    isMutedRef.current = !isMutedRef.current;
+    setIsMuted(!isMuted);
   };
 
   const value: SoundManagerContextType = {
     playExplosion,
     playChainReaction,
     playWin,
+    playClick,
     setVolume,
-    isMuted: isMutedRef.current,
+    isMuted,
     toggleMute,
   };
 

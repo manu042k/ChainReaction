@@ -5,6 +5,7 @@ import { useGameState } from "../../hooks/useGameState";
 import { usePlayerManagement } from "../../hooks/usePlayerManagement";
 import { ControlPanel } from "./ControlPanel";
 import { GameBoard } from "./GameBoard";
+import { StatusPanel } from "./StatusPanel";
 import { FireworksAnimation } from "./FireworksAnimation";
 import { SoundManagerProvider, useSoundManager } from "./SoundManager";
 import { GAME_CONFIG } from "../../constants/game";
@@ -38,6 +39,7 @@ const GameContent: React.FC = () => {
 
   // Handle square click
   const handleSquareClick = (i: number, j: number) => {
+    soundManager.playClick(); // Play click sound when cell is clicked
     makeMove(i, j);
   };
 
@@ -143,9 +145,9 @@ const GameContent: React.FC = () => {
         style={{ animationDelay: "0.5s" }}
       ></div>
 
-      <div className="max-w-7xl mx-auto relative z-10 flex flex-col lg:flex-row gap-4 lg:gap-6">
-        {/* Control Panel Sidebar */}
-        <div className="w-full lg:w-80 flex-shrink-0 order-2 lg:order-1">
+      <div className="max-w-8xl mx-auto relative z-10 flex flex-col xl:flex-row gap-4 lg:gap-6">
+        {/* Control Panel - Left Side */}
+        <div className="w-full xl:w-80 flex-shrink-0 order-2 xl:order-1">
           <ControlPanel
             controls={controls}
             status={status}
@@ -153,8 +155,8 @@ const GameContent: React.FC = () => {
           />
         </div>
 
-        {/* Main Game Area */}
-        <div className="flex-1 min-w-0 order-1 lg:order-2">
+        {/* Main Game Area - Center */}
+        <div className="flex-1 min-w-0 order-1 xl:order-2">
           {/* Game Title */}
           <div className="text-center mb-4 lg:mb-6">
             <h1 className="text-2xl lg:text-3xl font-bold mb-2 bg-gradient-to-r from-foreground via-chain-secondary to-chain-accent bg-clip-text text-transparent">
@@ -168,6 +170,11 @@ const GameContent: React.FC = () => {
             onSquareClick={handleSquareClick}
             gameEngine={gameEngine}
           />
+        </div>
+
+        {/* Status Panel - Right Side */}
+        <div className="w-full xl:w-80 flex-shrink-0 order-3 xl:order-3">
+          <StatusPanel status={status} />
         </div>
       </div>
     </div>

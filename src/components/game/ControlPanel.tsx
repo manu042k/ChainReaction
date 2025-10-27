@@ -141,58 +141,6 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             {soundManager.isMuted ? "Unmute" : "Mute"} Sound
           </button>
         </div>
-
-        {/* Game Status */}
-        <div className="mt-6 pt-6 border-t border-white/10">
-          <h3 className="text-sm font-semibold text-muted-foreground mb-3">
-            Status
-          </h3>
-          <div className="text-center">
-            <div className="text-lg font-semibold text-foreground mb-1">
-              {!status.isGameOver ? (
-                <>
-                  <span className="text-muted-foreground">Current Turn:</span>
-                  <div className="flex items-center justify-center gap-2 mt-2">
-                    <div
-                      className="w-6 h-6 rounded-full border-2 border-foreground"
-                      style={{
-                        backgroundColor:
-                          status.players.find(
-                            (p) => p.id === status.currentPlayer
-                          )?.color ||
-                          GAME_CONFIG.playerColors[status.currentPlayer],
-                      }}
-                    />
-                    <span className="text-foreground">
-                      {status.players.find((p) => p.id === status.currentPlayer)
-                        ?.name || GAME_CONFIG.playerNames[status.currentPlayer]}
-                    </span>
-                  </div>
-                </>
-              ) : status.winner !== null ? (
-                <>
-                  <span className="text-chain-success">Winner!</span>
-                  <div className="flex items-center justify-center gap-2 mt-2">
-                    <div
-                      className="w-6 h-6 rounded-full border-2 border-foreground"
-                      style={{
-                        backgroundColor:
-                          status.players.find((p) => p.id === status.winner)
-                            ?.color || GAME_CONFIG.playerColors[status.winner],
-                      }}
-                    />
-                    <span className="text-foreground">
-                      {status.players.find((p) => p.id === status.winner)
-                        ?.name || GAME_CONFIG.playerNames[status.winner]}
-                    </span>
-                  </div>
-                </>
-              ) : (
-                <span className="text-muted-foreground">Draw!</span>
-              )}
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
