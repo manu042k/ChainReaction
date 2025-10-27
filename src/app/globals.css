@@ -441,3 +441,8 @@ body {
   white-space: normal;
   line-height: 1.2;
 }
+
+/* Fireworks animation utilities */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}

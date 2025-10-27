@@ -1,21 +1,25 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useGameState } from "../../hooks/useGameState";
 import { usePlayerManagement } from "../../hooks/usePlayerManagement";
 import { ControlPanel } from "./ControlPanel";
 import { GameBoard } from "./GameBoard";
-import { DebugPanel } from "./DebugPanel";
+import { FireworksAnimation } from "./FireworksAnimation";
+import { SoundManagerProvider, useSoundManager } from "./SoundManager";
 import { GAME_CONFIG } from "../../constants/game";
 import { GameControls, GameStatus } from "../../types/game";
 
-export const LocalMultiplayerGame: React.FC = () => {
+const GameContent: React.FC = () => {
   // Game configuration
   const boardX = GAME_CONFIG.defaultBoardSize.cols;
   const boardY = GAME_CONFIG.defaultBoardSize.rows;
 
-  // Debug state
-  const [showDebug, setShowDebug] = useState(false);
+  // Track if fireworks should be shown (persist until new game)
+  const [showFireworks, setShowFireworks] = useState(false);
+
+  // Sound manager
+  const soundManager = useSoundManager();
 
   // Custom hooks for game logic
   const { numPlayers, addPlayer, removePlayer, canAddPlayer, canRemovePlayer } =
@@ -39,8 +43,27 @@ export const LocalMultiplayerGame: React.FC = () => {
 
   // Restart game
   const restartGame = () => {
+    setShowFireworks(false); // Hide fireworks when starting new game
     initializeGameWithPlayers(numPlayers);
   };
+
+  // Effect to show fireworks when there's a winner
+  useEffect(() => {
+    if (gameState && gameState.gameOver && gameState.winner !== null) {
+      setShowFireworks(true);
+    }
+  }, [gameState]);
+
+  // Set up sound callback for the game engine
+  useEffect(() => {
+    if (gameEngine) {
+      gameEngine.setSoundCallback({
+        playExplosion: soundManager.playExplosion,
+        playChainReaction: soundManager.playChainReaction,
+        playWin: soundManager.playWin,
+      });
+    }
+  }, [gameEngine, soundManager]);
 
   if (!gameState) {
     return (
@@ -84,12 +107,12 @@ export const LocalMultiplayerGame: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background relative overflow-hidden p-4">
-      {/* Debug Panel */}
-      {gameState && (
-        <DebugPanel
-          gameState={gameState}
-          isVisible={showDebug}
-          onToggle={() => setShowDebug(!showDebug)}
+      {/* Fireworks Animation - persists until new game */}
+      {showFireworks && gameState && gameState.winner !== null && (
+        <FireworksAnimation
+          isActive={true}
+          winnerColor={GAME_CONFIG.playerColors[gameState.winner]}
+          duration={0} // 0 means infinite duration
         />
       )}
 
@@ -120,19 +143,21 @@ export const LocalMultiplayerGame: React.FC = () => {
         style={{ animationDelay: "0.5s" }}
       ></div>
 
-      <div className="max-w-7xl mx-auto relative z-10 flex gap-6">
+      <div className="max-w-7xl mx-auto relative z-10 flex flex-col lg:flex-row gap-4 lg:gap-6">
         {/* Control Panel Sidebar */}
-        <ControlPanel
-          controls={controls}
-          status={status}
-          numPlayers={numPlayers}
-        />
+        <div className="w-full lg:w-80 flex-shrink-0 order-2 lg:order-1">
+          <ControlPanel
+            controls={controls}
+            status={status}
+            numPlayers={numPlayers}
+          />
+        </div>
 
         {/* Main Game Area */}
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 order-1 lg:order-2">
           {/* Game Title */}
-          <div className="text-center mb-6">
-            <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-foreground via-chain-secondary to-chain-accent bg-clip-text text-transparent">
+          <div className="text-center mb-4 lg:mb-6">
+            <h1 className="text-2xl lg:text-3xl font-bold mb-2 bg-gradient-to-r from-foreground via-chain-secondary to-chain-accent bg-clip-text text-transparent">
               Chain Reaction
             </h1>
           </div>
@@ -146,5 +171,13 @@ export const LocalMultiplayerGame: React.FC = () => {
         </div>
       </div>
     </div>
+  );
+};
+
+export const LocalMultiplayerGame: React.FC = () => {
+  return (
+    <SoundManagerProvider>
+      <GameContent />
+    </SoundManagerProvider>
   );
 };

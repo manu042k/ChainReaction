@@ -3,6 +3,12 @@
  * Implements the exact specification provided
  */
 
+export interface SoundCallback {
+  playExplosion: () => void;
+  playChainReaction: () => void;
+  playWin: () => void;
+}
+
 export interface Cell {
   orbs: number;
   owner: number | null;
@@ -22,9 +28,17 @@ export interface GameState {
 
 export class ChainReactionEngine {
   private gameState: GameState;
+  private soundCallback?: SoundCallback;
 
   constructor(rows: number = 9, cols: number = 6, numPlayers: number = 2) {
     this.gameState = this.createBoard(rows, cols, numPlayers);
+  }
+
+  /**
+   * Set sound callback for playing explosion sounds
+   */
+  setSoundCallback(callback: SoundCallback): void {
+    this.soundCallback = callback;
   }
 
   /**
@@ -254,6 +268,11 @@ export class ChainReactionEngine {
     const cell = board[i][j];
     const criticalMass = this.getCriticalMass(i, j);
 
+    // Play explosion sound
+    if (this.soundCallback) {
+      this.soundCallback.playExplosion();
+    }
+
     // Remove critical mass orbs from the exploding cell
     cell.orbs -= criticalMass;
 
@@ -264,6 +283,8 @@ export class ChainReactionEngine {
 
     // Distribute one orb to each neighbor
     const neighbors = this.getNeighbors(i, j);
+    let hasChainReaction = false;
+
     for (const [ni, nj] of neighbors) {
       const neighborCell = board[ni][nj];
       neighborCell.orbs += 1;
@@ -272,8 +293,14 @@ export class ChainReactionEngine {
       // Check if this neighbor now explodes
       const neighborCriticalMass = this.getCriticalMass(ni, nj);
       if (neighborCell.orbs >= neighborCriticalMass) {
+        hasChainReaction = true;
         this.explode(ni, nj, playerId);
       }
+    }
+
+    // Play chain reaction sound if multiple explosions occurred
+    if (hasChainReaction && this.soundCallback) {
+      this.soundCallback.playChainReaction();
     }
   }
 
@@ -307,6 +334,10 @@ export class ChainReactionEngine {
     if (players.length === 1) {
       this.gameState.winner = players[0];
       this.gameState.gameOver = true;
+      // Play win sound
+      if (this.soundCallback) {
+        this.soundCallback.playWin();
+      }
     }
     // Only check other win conditions if all original players have had a chance to play
     // This prevents the game from ending immediately after the first move
@@ -315,11 +346,19 @@ export class ChainReactionEngine {
       if (playersWithCells.size === 1) {
         this.gameState.winner = Array.from(playersWithCells)[0];
         this.gameState.gameOver = true;
+        // Play win sound
+        if (this.soundCallback) {
+          this.soundCallback.playWin();
+        }
       }
       // If only one player can make moves, they win
       else if (playersWhoCanMove.size === 1) {
         this.gameState.winner = Array.from(playersWhoCanMove)[0];
         this.gameState.gameOver = true;
+        // Play win sound
+        if (this.soundCallback) {
+          this.soundCallback.playWin();
+        }
       }
       // If no players can move, it's a draw
       else if (playersWhoCanMove.size === 0) {
