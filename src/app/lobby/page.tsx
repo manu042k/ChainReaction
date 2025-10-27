@@ -83,6 +83,55 @@ export default function Lobby() {
             </div>
           </div>
 
+          {/* Local Multiplayer Section */}
+          <div className="max-w-4xl mx-auto mb-8">
+            <div className="card p-6 bg-gradient-to-r from-chain-primary/10 to-chain-secondary/10 border border-chain-primary/20">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold mb-2">🎮 Local Multiplayer</h2>
+                <p className="text-muted-foreground mb-4">
+                  Play Chain Reaction with friends on the same screen
+                </p>
+                <button
+                  onClick={() => router.push("/local")}
+                  className="btn-primary text-lg px-8 py-3"
+                >
+                  🎯 Start Local Game
+                </button>
+                <div className="mt-3 text-sm text-muted-foreground">
+                  <p>• 2-4 players on one screen</p>
+                  <p>• Customizable game settings</p>
+                  <p>• Full multiplayer experience</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Test Game Section */}
+          <div className="max-w-4xl mx-auto mb-8">
+            <div className="card p-6 bg-gradient-to-r from-chain-accent/10 to-chain-warning/10 border border-chain-accent/20">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold mb-2">
+                  🧪 Test the Game Engine
+                </h2>
+                <p className="text-muted-foreground mb-4">
+                  Try out the Chain Reaction game with dummy players to test all
+                  features
+                </p>
+                <button
+                  onClick={() => router.push("/game")}
+                  className="btn-secondary text-lg px-8 py-3"
+                >
+                  🎮 Start Test Game
+                </button>
+                <div className="mt-3 text-sm text-muted-foreground">
+                  <p>• 2 AI players (Player 1 & Player 2)</p>
+                  <p>• Full game engine with chain reactions</p>
+                  <p>• Interactive board with animations</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Quick Actions */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             <div className="card p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105 group cursor-pointer">
@@ -242,8 +291,20 @@ export default function Lobby() {
                 </div>
               </div>
 
-              <div className="text-center">
+              <div className="text-center space-y-4">
                 <button className="btn-primary">Create New Room</button>
+                <div className="text-muted-foreground text-sm">or</div>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => router.push("/game")}
+                    className="btn-secondary w-full"
+                  >
+                    🎮 Test Game (2 Players)
+                  </button>
+                  <p className="text-xs text-muted-foreground">
+                    Play with dummy players to test the game engine
+                  </p>
+                </div>
               </div>
             </div>
           </div>

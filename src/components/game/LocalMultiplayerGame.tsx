@@ -1,0 +1,150 @@
+"use client";
+
+import React, { useState } from "react";
+import { useGameState } from "../../hooks/useGameState";
+import { usePlayerManagement } from "../../hooks/usePlayerManagement";
+import { ControlPanel } from "./ControlPanel";
+import { GameBoard } from "./GameBoard";
+import { DebugPanel } from "./DebugPanel";
+import { GAME_CONFIG } from "../../constants/game";
+import { GameControls, GameStatus } from "../../types/game";
+
+export const LocalMultiplayerGame: React.FC = () => {
+  // Game configuration
+  const boardX = GAME_CONFIG.defaultBoardSize.cols;
+  const boardY = GAME_CONFIG.defaultBoardSize.rows;
+
+  // Debug state
+  const [showDebug, setShowDebug] = useState(false);
+
+  // Custom hooks for game logic
+  const { numPlayers, addPlayer, removePlayer, canAddPlayer, canRemovePlayer } =
+    usePlayerManagement();
+  const {
+    gameEngine,
+    gameState,
+    canUndo,
+    initializeGame,
+    initializeGameWithPlayers,
+    makeMove,
+    undoMove,
+    addPlayerToGame,
+    removePlayerFromGame,
+  } = useGameState(boardX, boardY, numPlayers);
+
+  // Handle square click
+  const handleSquareClick = (i: number, j: number) => {
+    makeMove(i, j);
+  };
+
+  // Restart game
+  const restartGame = () => {
+    initializeGameWithPlayers(numPlayers);
+  };
+
+  if (!gameState) {
+    return (
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-foreground mx-auto mb-4"></div>
+          <p className="text-foreground">Loading game...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Prepare control props
+  const controls: GameControls = {
+    canUndo,
+    onUndo: undoMove,
+    onRestart: restartGame,
+    onAddPlayer: () => {
+      addPlayer(); // Update the UI state
+      addPlayerToGame(); // Add player to the game engine
+    },
+    onRemovePlayer: () => {
+      removePlayer(); // Update the UI state
+      removePlayerFromGame(); // Remove player from the game engine
+    },
+    canAddPlayer,
+    canRemovePlayer,
+  };
+
+  // Prepare status props
+  const status: GameStatus = {
+    isGameOver: gameState.gameOver,
+    winner: gameState.winner,
+    currentPlayer: gameState.players[gameState.currentPlayerIndex],
+    players: gameState.players.map((playerId) => ({
+      id: playerId,
+      color: GAME_CONFIG.playerColors[playerId],
+      name: GAME_CONFIG.playerNames[playerId],
+    })),
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background relative overflow-hidden p-4">
+      {/* Debug Panel */}
+      {gameState && (
+        <DebugPanel
+          gameState={gameState}
+          isVisible={showDebug}
+          onToggle={() => setShowDebug(!showDebug)}
+        />
+      )}
+
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                           radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                           radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 50%)`,
+            backgroundSize: "400px 400px, 600px 600px, 800px 800px",
+          }}
+        ></div>
+      </div>
+      {/* Floating Elements */}
+      <div className="absolute top-20 left-10 w-20 h-20 bg-chain-primary/5 rounded-full blur-xl animate-float"></div>
+      <div
+        className="absolute top-40 right-20 w-32 h-32 bg-chain-secondary/5 rounded-full blur-xl animate-float"
+        style={{ animationDelay: "1s" }}
+      ></div>
+      <div
+        className="absolute bottom-40 left-20 w-24 h-24 bg-chain-accent/5 rounded-full blur-xl animate-float"
+        style={{ animationDelay: "2s" }}
+      ></div>
+      <div
+        className="absolute bottom-20 right-10 w-16 h-16 bg-chain-warning/5 rounded-full blur-xl animate-float"
+        style={{ animationDelay: "0.5s" }}
+      ></div>
+
+      <div className="max-w-7xl mx-auto relative z-10 flex gap-6">
+        {/* Control Panel Sidebar */}
+        <ControlPanel
+          controls={controls}
+          status={status}
+          numPlayers={numPlayers}
+        />
+
+        {/* Main Game Area */}
+        <div className="flex-1 min-w-0">
+          {/* Game Title */}
+          <div className="text-center mb-6">
+            <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-foreground via-chain-secondary to-chain-accent bg-clip-text text-transparent">
+              Chain Reaction
+            </h1>
+          </div>
+
+          {/* Game Board */}
+          <GameBoard
+            gameState={gameState}
+            onSquareClick={handleSquareClick}
+            gameEngine={gameEngine}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};

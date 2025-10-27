@@ -10,11 +10,6 @@ export default function Home() {
     }
   };
 
-  const getRandomColor = () => {
-    const colors = ["red", "blue", "green", "yellow", "purple", "white"];
-    return colors[Math.floor(Math.random() * colors.length)];
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background relative overflow-hidden">
       {/* Background Pattern */}
