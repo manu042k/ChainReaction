@@ -232,7 +232,7 @@ const GameContent: React.FC = () => {
               Chain Reaction - Online
             </h1>
             <p className="text-muted-foreground">
-              {currentPlayer?.name}'s Game
+              {currentPlayer?.name}&apos;s Game
             </p>
           </div>
 

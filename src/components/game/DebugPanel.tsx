@@ -47,6 +47,7 @@ export const DebugPanel: React.FC<DebugPanelProps> = ({
     gameState.currentPlayerIndex,
     gameState.gameOver,
     gameState.winner,
+    gameState.players,
   ]);
 
   if (!isVisible) {

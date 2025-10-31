@@ -28,7 +28,7 @@ const OnlineGameLobby: React.FC = () => {
     if (currentRoom?.status === "playing") {
       router.push(`/game?mode=online&room=${currentRoom.roomCode}`);
     }
-  }, [currentRoom?.status, router]);
+  }, [currentRoom?.status, currentRoom?.roomCode, router]);
 
   if (status === "loading") {
     return (

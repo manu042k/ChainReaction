@@ -66,7 +66,7 @@ export const useSocket = () => {
     callback: (data: Parameters<SocketEvents[K]>[0]) => void
   ) => {
     if (socketRef.current) {
-      socketRef.current.on(event, callback);
+      (socketRef.current.on as any)(event, callback);
     }
   };
 
@@ -76,7 +76,7 @@ export const useSocket = () => {
     callback?: (data: Parameters<SocketEvents[K]>[0]) => void
   ) => {
     if (socketRef.current) {
-      socketRef.current.off(event, callback);
+      (socketRef.current.off as any)(event, callback);
     }
   };
 

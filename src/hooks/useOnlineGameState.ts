@@ -13,6 +13,11 @@ export const useOnlineGameState = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Helper to ensure userId is always a string
+  const getUserId = (user: { id?: string; email?: string | null }): string => {
+    return user.id || user.email || "";
+  };
+
   // Create a new room
   const createRoom = useCallback(
     async (
@@ -34,7 +39,7 @@ export const useOnlineGameState = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            userId: session.user.id || session.user.email,
+            userId: getUserId(session.user),
             userName: session.user.name || "Player",
             maxPlayers,
             boardSize,
@@ -55,7 +60,7 @@ export const useOnlineGameState = () => {
         if (socket) {
           emit("JOIN_ROOM", {
             roomCode: room.roomCode,
-            userId: session.user.id || session.user.email,
+            userId: getUserId(session.user),
             userName: session.user.name || "Player",
             player: room.players[0],
           });
@@ -69,7 +74,7 @@ export const useOnlineGameState = () => {
         setIsLoading(false);
       }
     },
-    [session]
+    [session, socket, emit]
   );
 
   // Join an existing room
@@ -90,7 +95,7 @@ export const useOnlineGameState = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            userId: session.user.id || session.user.email,
+            userId: getUserId(session.user),
             userName: session.user.name || "Player",
           }),
         });
@@ -105,7 +110,7 @@ export const useOnlineGameState = () => {
 
         const player = room.players.find(
           (p: OnlinePlayer) =>
-            p.userId === (session.user.id || session.user.email)
+            p.userId === getUserId(session.user)
         );
         setCurrentPlayer(player || null);
 
@@ -113,7 +118,7 @@ export const useOnlineGameState = () => {
         if (socket) {
           emit("JOIN_ROOM", {
             roomCode,
-            userId: session.user.id || session.user.email,
+            userId: getUserId(session.user),
             userName: session.user.name || "Player",
             // Provide the full player so server can broadcast accurate data
             player: player as OnlinePlayer,
@@ -146,14 +151,14 @@ export const useOnlineGameState = () => {
 
         setCurrentRoom(room);
         const player = room.players.find(
-          (p: OnlinePlayer) => p.userId === (session.user.id || session.user.email)
+          (p: OnlinePlayer) => p.userId === getUserId(session.user)
         );
         setCurrentPlayer(player || null);
 
         if (socket) {
           emit("JOIN_ROOM", {
             roomCode,
-            userId: session.user.id || session.user.email,
+            userId: getUserId(session.user),
             userName: session.user.name || "Player",
             player: player || undefined,
           });
@@ -171,9 +176,7 @@ export const useOnlineGameState = () => {
 
     try {
       await fetch(
-        `/api/rooms/${currentRoom.roomCode}?userId=${
-          session.user.id || session.user.email
-        }`,
+        `/api/rooms/${currentRoom.roomCode}?userId=${getUserId(session.user)}`,
         {
           method: "DELETE",
         }
@@ -183,7 +186,7 @@ export const useOnlineGameState = () => {
       if (socket) {
         emit("LEAVE_ROOM", {
           roomCode: currentRoom.roomCode,
-          userId: session.user.id || session.user.email,
+          userId: getUserId(session.user),
         });
       }
 
@@ -202,7 +205,7 @@ export const useOnlineGameState = () => {
     if (socket) {
       emit("START_GAME", {
         roomCode: currentRoom.roomCode,
-        userId: session.user.id || session.user.email,
+        userId: getUserId(session.user),
       });
     }
   }, [currentRoom, session, socket, emit]);
@@ -215,7 +218,7 @@ export const useOnlineGameState = () => {
       if (socket) {
         emit("MAKE_MOVE", {
           roomCode: currentRoom.roomCode,
-          userId: session.user.id || session.user.email,
+          userId: getUserId(session.user),
           i,
           j,
         });
@@ -375,7 +378,7 @@ export const useOnlineGameState = () => {
 
     emit("JOIN_ROOM", {
       roomCode: currentRoom.roomCode,
-      userId: session.user.id || session.user.email,
+      userId: getUserId(session.user),
       userName: session.user.name || "Player",
       player: currentPlayer,
     });

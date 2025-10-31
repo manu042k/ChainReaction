@@ -1,5 +1,7 @@
 import { GameState } from "../components/game/ChainReactionEngine";
 
+export type { GameState };
+
 export interface OnlinePlayer {
   id: string;
   userId: string;

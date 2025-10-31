@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import { LocalMultiplayerGame } from "@/components/game/LocalMultiplayerGame";
 import { OnlineMultiplayerGame } from "@/components/game/OnlineMultiplayerGame";
 
-export default function GamePage() {
+function GameContent() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -66,5 +66,22 @@ export default function GamePage() {
         <OnlineMultiplayerGame />
       )}
     </div>
+  );
+}
+
+export default function GamePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Loading...</p>
+          </div>
+        </div>
+      }
+    >
+      <GameContent />
+    </Suspense>
   );
 }
