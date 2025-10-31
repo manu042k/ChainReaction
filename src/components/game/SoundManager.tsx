@@ -191,7 +191,7 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
       try {
         (explosionAudioRef.current as any).playSound();
       } catch (error) {
-        console.log("Could not play explosion sound:", error);
+        // Error playing sound
       }
     }
   };
@@ -201,7 +201,7 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
       try {
         (chainReactionAudioRef.current as any).playSound();
       } catch (error) {
-        console.log("Could not play chain reaction sound:", error);
+        // Error playing sound
       }
     }
   };
@@ -211,7 +211,7 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
       try {
         (winAudioRef.current as any).playSound();
       } catch (error) {
-        console.log("Could not play win sound:", error);
+        // Error playing sound
       }
     }
   };
@@ -221,7 +221,7 @@ export const SoundManagerProvider: React.FC<SoundManagerProviderProps> = ({
       try {
         (clickAudioRef.current as any).playSound();
       } catch (error) {
-        console.log("Could not play click sound:", error);
+        // Error playing sound
       }
     }
   };

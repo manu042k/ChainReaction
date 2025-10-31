@@ -1,8 +1,12 @@
 "use client";
 
 import Header from "@/components/Header";
+import Link from "next/link";
+import { useSession } from "next-auth/react";
 
 export default function Home() {
+  const { data: session } = useSession();
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -56,6 +60,22 @@ export default function Home() {
               Create cascading reactions, dominate the board, and outsmart your
               opponents in this intense real-time strategy game.
             </p>
+          </div>
+
+          {/* Play Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+            <Link
+              href="/lobby"
+              className="bg-gradient-to-r from-chain-primary to-chain-secondary text-white px-8 py-4 rounded-lg hover:from-chain-primary/90 hover:to-chain-secondary/90 transition-all duration-300 transform hover:scale-105 font-semibold text-lg shadow-lg"
+            >
+              🌐 Play Online
+            </Link>
+            <Link
+              href="/game?mode=local"
+              className="bg-gradient-to-r from-chain-accent to-chain-warning text-white px-8 py-4 rounded-lg hover:from-chain-accent/90 hover:to-chain-warning/90 transition-all duration-300 transform hover:scale-105 font-semibold text-lg shadow-lg"
+            >
+              🏠 Local Play
+            </Link>
           </div>
 
           {/* Game Preview */}

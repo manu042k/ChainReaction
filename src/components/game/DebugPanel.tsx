@@ -212,9 +212,7 @@ export const DebugPanel: React.FC<DebugPanelProps> = ({
           <div className="flex gap-1">
             <button
               onClick={() => {
-                console.log("Current Game State:", gameState);
-                console.log("Player Cell Counts:", playerCellCounts);
-                console.log("Player Orb Counts:", playerOrbCounts);
+                // Debug logging removed
               }}
               className="bg-blue-600 hover:bg-blue-700 px-2 py-1 rounded text-xs"
             >
