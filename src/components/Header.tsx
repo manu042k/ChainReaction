@@ -140,7 +140,7 @@ export default function Header() {
             <div className="flex items-center space-x-3">
               {/* Lobby Button - Always visible */}
               <Link
-                href="/lobby"
+                href="/"
                 className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-chain-primary to-chain-secondary rounded-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-chain-secondary focus:ring-offset-2 focus:ring-offset-background"
               >
                 <svg

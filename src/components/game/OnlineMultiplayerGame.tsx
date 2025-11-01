@@ -100,35 +100,9 @@ const GameContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background relative overflow-hidden p-4">
-      {/* Connection Status */}
-      <div className="absolute top-4 right-4 z-20">
-        <div
-          className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm ${
-            isConnected
-              ? "bg-green-500/20 text-green-500"
-              : "bg-red-500/20 text-red-500"
-          }`}
-        >
-          <div
-            className={`w-2 h-2 rounded-full ${
-              isConnected ? "bg-green-500" : "bg-red-500"
-            }`}
-          ></div>
-          <span>{isConnected ? "Connected" : "Disconnected"}</span>
-        </div>
-      </div>
-
-      {/* Room Info */}
-      <div className="absolute top-4 left-4 z-20">
-        <div className="bg-muted/80 backdrop-blur-sm rounded-lg px-3 py-2 text-sm">
-          <span className="text-muted-foreground">Room: </span>
-          <span className="font-mono font-bold">{currentRoom.roomCode}</span>
-        </div>
-      </div>
-
       {/* Error Display */}
       {error && (
-        <div className="absolute top-16 left-4 right-4 z-20 bg-red-500/20 border border-red-500 text-red-500 p-3 rounded-lg">
+        <div className="absolute top-4 left-4 right-4 z-20 bg-red-500/20 border border-red-500 text-red-500 p-3 rounded-lg">
           {error}
         </div>
       )}

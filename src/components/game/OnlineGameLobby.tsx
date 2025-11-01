@@ -50,7 +50,7 @@ const OnlineGameLobby: React.FC = () => {
           </h1>
           <a
             href="/auth/signin"
-            className="bg-chain-primary text-white px-6 py-3 rounded-lg hover:bg-chain-primary/90 transition-colors"
+            className="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors"
           >
             Sign In
           </a>
@@ -175,7 +175,7 @@ const OnlineGameLobby: React.FC = () => {
                 <button
                   onClick={startGame}
                   disabled={roomWithDefaults.players.length < 2 || isLoading}
-                  className="bg-chain-primary text-white px-8 py-3 rounded-lg hover:bg-chain-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="bg-primary text-primary-foreground px-8 py-3 rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   {isLoading ? "Starting..." : "Start Game"}
                 </button>
@@ -243,7 +243,7 @@ const OnlineGameLobby: React.FC = () => {
           <button
             onClick={() => createRoom()}
             disabled={!isConnected || isLoading}
-            className="w-full bg-chain-primary text-white py-4 rounded-lg hover:bg-chain-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-lg font-medium"
+            className="w-full bg-primary text-primary-foreground py-4 rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-lg font-medium"
           >
             {isLoading ? "Creating Room..." : "Create New Room"}
           </button>
@@ -254,7 +254,7 @@ const OnlineGameLobby: React.FC = () => {
             <button
               onClick={() => setShowJoinForm(!showJoinForm)}
               disabled={!isConnected}
-              className="w-full bg-muted text-foreground py-4 rounded-lg hover:bg-muted/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-lg font-medium"
+              className="w-full bg-secondary text-secondary-foreground py-4 rounded-lg hover:bg-secondary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-lg font-medium"
             >
               Join Existing Room
             </button>
