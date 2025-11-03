@@ -65,6 +65,14 @@ export interface SocketEvents {
   RESTART_GAME: (data: { roomCode: string; userId: string }) => void;
   START_GAME: (data: { roomCode: string; userId: string }) => void;
   DISCONNECT: () => void;
+  
+  // Voice Chat - Client to Server
+  VOICE_JOIN: (data: { roomCode: string; userId: string; peerId: string }) => void;
+  VOICE_OFFER: (data: { roomCode: string; offer: RTCSessionDescriptionInit; fromUserId: string; toUserId: string }) => void;
+  VOICE_ANSWER: (data: { roomCode: string; answer: RTCSessionDescriptionInit; fromUserId: string; toUserId: string }) => void;
+  VOICE_ICE_CANDIDATE: (data: { roomCode: string; candidate: RTCIceCandidateInit; fromUserId: string; toUserId: string }) => void;
+  VOICE_MUTE_TOGGLE: (data: { roomCode: string; userId: string; isMuted: boolean }) => void;
+  VOICE_LEAVE: (data: { roomCode: string; userId: string }) => void;
 
   // Server to Client
   ROOM_JOINED: (data: { room: GameRoom; player: OnlinePlayer }) => void;
@@ -88,6 +96,14 @@ export interface SocketEvents {
   }) => void;
   GAME_STARTED: (data: { roomCode: string; gameState: GameState }) => void;
   ERROR: (data: { message: string; code?: string }) => void;
+  
+  // Voice Chat - Server to Client
+  VOICE_PEER_JOINED: (data: { roomCode: string; userId: string; peerId: string }) => void;
+  VOICE_OFFER: (data: { roomCode: string; offer: RTCSessionDescriptionInit; fromUserId: string; toUserId: string }) => void;
+  VOICE_ANSWER: (data: { roomCode: string; answer: RTCSessionDescriptionInit; fromUserId: string; toUserId: string }) => void;
+  VOICE_ICE_CANDIDATE: (data: { roomCode: string; candidate: RTCIceCandidateInit; fromUserId: string; toUserId: string }) => void;
+  VOICE_MUTE_TOGGLE: (data: { roomCode: string; userId: string; isMuted: boolean }) => void;
+  VOICE_PEER_LEFT: (data: { roomCode: string; userId: string }) => void;
 }
 
 export interface BotConfig {

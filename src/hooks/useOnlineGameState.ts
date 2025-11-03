@@ -260,12 +260,16 @@ export const useOnlineGameState = () => {
     }) => {
       setCurrentRoom((prevRoom) => {
         if (data.roomCode === prevRoom?.roomCode) {
-          setGameState(data.gameState);
           return prevRoom
             ? { ...prevRoom, status: "playing" }
             : prevRoom;
         }
         return prevRoom;
+      });
+      // Update gameState separately to avoid setState inside setState
+      setGameState((prevState) => {
+        // Only update if it's for the current room (this will be handled by the socket event)
+        return data.gameState;
       });
     };
 

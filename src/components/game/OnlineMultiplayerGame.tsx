@@ -6,6 +6,7 @@ import { ControlPanel } from "./ControlPanel";
 import { GameBoard } from "./GameBoard";
 import { StatusPanel } from "./StatusPanel";
 import { FireworksAnimation } from "./FireworksAnimation";
+import { VoiceChatPanel } from "./VoiceChatPanel";
 import { SoundManagerProvider, useSoundManager } from "./SoundManager";
 import { GAME_CONFIG } from "../../constants/game";
 import { GameControls, GameStatus } from "../../types/game";
@@ -195,6 +196,15 @@ const GameContent: React.FC = () => {
                 Leave Game
               </button>
             </div>
+
+            {/* Voice Chat Panel */}
+            {currentPlayer && (
+              <VoiceChatPanel
+                roomCode={currentRoom.roomCode}
+                currentUserId={currentPlayer.userId}
+                players={currentRoom.players}
+              />
+            )}
           </div>
         </div>
 

@@ -17,6 +17,11 @@ export const useSocket = () => {
       {
         autoConnect: true,
         transports: ["websocket", "polling"],
+        reconnection: true,
+        reconnectionAttempts: Infinity,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 5000,
+        timeout: 20000,
       }
     );
 
@@ -25,17 +30,45 @@ export const useSocket = () => {
 
     // Connection event handlers
     socketInstance.on("connect", () => {
+      console.log("✅ Socket.IO connected");
       setIsConnected(true);
       setError(null);
     });
 
-    socketInstance.on("disconnect", () => {
+    socketInstance.on("disconnect", (reason) => {
+      console.log("⚠️ Socket.IO disconnected:", reason);
       setIsConnected(false);
+      // Only set error if it's not a normal disconnect
+      if (reason !== "io client disconnect") {
+        setError("Disconnected from server");
+      }
+    });
+
+    socketInstance.on("reconnect", (attemptNumber) => {
+      console.log("🔄 Socket.IO reconnected after", attemptNumber, "attempts");
+      setIsConnected(true);
+      setError(null);
+    });
+
+    socketInstance.on("reconnect_attempt", (attemptNumber) => {
+      console.log("🔄 Attempting to reconnect... (attempt", attemptNumber, ")");
+    });
+
+    socketInstance.on("reconnect_error", (err) => {
+      console.error("❌ Socket.IO reconnection error:", err);
+    });
+
+    socketInstance.on("reconnect_failed", () => {
+      console.error("❌ Socket.IO reconnection failed");
+      setError("Failed to reconnect to server");
     });
 
     socketInstance.on("connect_error", (err) => {
       console.error("❌ Socket.IO connection error:", err);
-      setError(err.message);
+      // Don't set error immediately - let reconnection handle it
+      if (!socketInstance.active) {
+        setError(err.message);
+      }
     });
 
     socketInstance.on("error", (err) => {

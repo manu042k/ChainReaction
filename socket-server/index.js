@@ -349,6 +349,102 @@ io.on('connection', (socket) => {
     }
   });
 
+  // Voice chat signaling events
+  socket.on('VOICE_JOIN', (data) => {
+    try {
+      const { roomCode, userId, peerId } = data;
+      console.log(`[VOICE] User ${userId} joining voice in room ${roomCode} with peerId ${peerId}`);
+      
+      // Ensure socket is in the room (in case they joined voice before room)
+      if (!socket.rooms.has(roomCode)) {
+        socket.join(roomCode);
+        console.log(`[VOICE] Socket added to room ${roomCode}`);
+      }
+      
+      // Broadcast to other players in room that this user wants to join voice
+      socket.to(roomCode).emit('VOICE_PEER_JOINED', {
+        roomCode,
+        userId,
+        peerId,
+      });
+      console.log(`[VOICE] Broadcasted VOICE_PEER_JOINED for ${userId} to room ${roomCode}`);
+    } catch (error) {
+      console.error('Error in VOICE_JOIN:', error);
+    }
+  });
+
+  socket.on('VOICE_OFFER', (data) => {
+    try {
+      const { roomCode, offer, fromUserId, toUserId } = data;
+      // Forward WebRTC offer to target user
+      socket.to(roomCode).emit('VOICE_OFFER', {
+        roomCode,
+        offer,
+        fromUserId,
+        toUserId,
+      });
+    } catch (error) {
+      console.error('Error in VOICE_OFFER:', error);
+    }
+  });
+
+  socket.on('VOICE_ANSWER', (data) => {
+    try {
+      const { roomCode, answer, fromUserId, toUserId } = data;
+      // Forward WebRTC answer to target user
+      socket.to(roomCode).emit('VOICE_ANSWER', {
+        roomCode,
+        answer,
+        fromUserId,
+        toUserId,
+      });
+    } catch (error) {
+      console.error('Error in VOICE_ANSWER:', error);
+    }
+  });
+
+  socket.on('VOICE_ICE_CANDIDATE', (data) => {
+    try {
+      const { roomCode, candidate, fromUserId, toUserId } = data;
+      // Forward ICE candidate to target user
+      socket.to(roomCode).emit('VOICE_ICE_CANDIDATE', {
+        roomCode,
+        candidate,
+        fromUserId,
+        toUserId,
+      });
+    } catch (error) {
+      console.error('Error in VOICE_ICE_CANDIDATE:', error);
+    }
+  });
+
+  socket.on('VOICE_MUTE_TOGGLE', (data) => {
+    try {
+      const { roomCode, userId, isMuted } = data;
+      // Broadcast mute status to all players in room
+      socket.to(roomCode).emit('VOICE_MUTE_TOGGLE', {
+        roomCode,
+        userId,
+        isMuted,
+      });
+    } catch (error) {
+      console.error('Error in VOICE_MUTE_TOGGLE:', error);
+    }
+  });
+
+  socket.on('VOICE_LEAVE', (data) => {
+    try {
+      const { roomCode, userId } = data;
+      // Notify other players that user left voice chat
+      socket.to(roomCode).emit('VOICE_PEER_LEFT', {
+        roomCode,
+        userId,
+      });
+    } catch (error) {
+      console.error('Error in VOICE_LEAVE:', error);
+    }
+  });
+
   // Handle disconnection
   socket.on('disconnect', () => {
   });
