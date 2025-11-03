@@ -1,28 +1,36 @@
-import { MongoClient, Db } from "mongodb";
+import { MongoClient, Db, MongoClientOptions } from "mongodb";
 
 if (!process.env.MONGODB_URI) {
   throw new Error("Please add your MongoDB URI to .env.local");
 }
 
 const uri = process.env.MONGODB_URI;
-const options: {
-  maxPoolSize?: number;
-  minPoolSize?: number;
-  serverSelectionTimeoutMS?: number;
-  socketTimeoutMS?: number;
-  retryWrites?: boolean;
-  retryReads?: boolean;
-} = {
+// Check if connecting to MongoDB Atlas (mongodb+srv://) or local MongoDB
+const isAtlas =
+  uri?.startsWith("mongodb+srv://") || uri?.includes("mongodb.net");
+
+const options: MongoClientOptions = {
   // Connection pool options
   maxPoolSize: 10,
   minPoolSize: 2,
-  // Server selection timeout
-  serverSelectionTimeoutMS: 5000,
+  // Server selection timeout (increased for better reliability)
+  serverSelectionTimeoutMS: 10000,
   // Socket timeout
   socketTimeoutMS: 45000,
+  // Connection timeout
+  connectTimeoutMS: 10000,
   // Retry configuration
   retryWrites: true,
   retryReads: true,
+  // TLS/SSL configuration
+  // Note: mongodb+srv:// URIs automatically use TLS, so we don't need to set it explicitly
+  // Only set TLS options for non-SRV connections that require TLS
+  ...(uri?.startsWith("mongodb://") &&
+    uri?.includes("mongodb.net") && {
+      tls: true,
+      tlsAllowInvalidCertificates: false,
+      tlsAllowInvalidHostnames: false,
+    }),
 };
 
 let client: MongoClient;
