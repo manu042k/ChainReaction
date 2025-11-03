@@ -12,7 +12,7 @@ export const useSocket = () => {
     // Initialize socket connection
     const socketInstance = io(
       process.env.NODE_ENV === "production"
-        ? process.env.SOCKET_SERVER_URL || "https://your-socket-server.com"
+        ? process.env.NEXT_PUBLIC_SOCKET_SERVER_URL || "http://localhost:3001"
         : "http://localhost:3001",
       {
         autoConnect: true,
