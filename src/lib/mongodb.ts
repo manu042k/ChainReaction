@@ -5,9 +5,44 @@ if (!process.env.MONGODB_URI) {
 }
 
 const uri = process.env.MONGODB_URI;
+const isDevelopment = process.env.NODE_ENV === "development";
+
 // Check if connecting to MongoDB Atlas (mongodb+srv://) or local MongoDB
 const isAtlas =
   uri?.startsWith("mongodb+srv://") || uri?.includes("mongodb.net");
+const isLocalMongoDB =
+  uri?.startsWith("mongodb://") && !uri?.includes("mongodb.net");
+
+// Determine if TLS is required from the URI
+const uriRequiresTLS = uri?.includes("tls=true") || uri?.includes("ssl=true");
+const isAtlasConnection = uri?.startsWith("mongodb+srv://");
+
+// Build TLS configuration based on connection type
+const buildTlsOptions = (): Partial<MongoClientOptions> => {
+  // For mongodb+srv:// connections, TLS is automatic and required
+  // Do NOT set tls: true explicitly as it can cause conflicts
+  if (isAtlasConnection) {
+    return {
+      // Atlas handles TLS automatically, but we can configure validation
+      tlsAllowInvalidCertificates: false,
+      tlsAllowInvalidHostnames: false,
+    };
+  }
+
+  // For mongodb:// connections to Atlas or other TLS-enabled servers
+  if (uriRequiresTLS || (!isLocalMongoDB && uri?.includes("mongodb.net"))) {
+    return {
+      tls: true,
+      tlsAllowInvalidCertificates:
+        isDevelopment && process.env.MONGODB_ALLOW_INSECURE_TLS === "true",
+      tlsAllowInvalidHostnames:
+        isDevelopment && process.env.MONGODB_ALLOW_INSECURE_TLS === "true",
+    };
+  }
+
+  // For local MongoDB without TLS
+  return {};
+};
 
 const options: MongoClientOptions = {
   // Connection pool options
@@ -22,18 +57,45 @@ const options: MongoClientOptions = {
   // Retry configuration
   retryWrites: true,
   retryReads: true,
-  // TLS/SSL configuration
-  // Note: mongodb+srv:// URIs automatically use TLS, so we don't need to set it explicitly
-  // Only set TLS options for non-SRV connections that require TLS
-  ...(uri?.startsWith("mongodb://") &&
-    uri?.includes("mongodb.net") && {
-      tls: true,
-      tlsAllowInvalidCertificates: false,
-      tlsAllowInvalidHostnames: false,
-    }),
+  // Apply TLS configuration
+  ...buildTlsOptions(),
 };
 
-let client: MongoClient;
+// Helper function to create connection with better error handling
+const createConnection = (): Promise<MongoClient> => {
+  const mongoClient = new MongoClient(uri, options);
+
+  return mongoClient.connect().catch((error) => {
+    // Provide helpful error messages for common TLS/SSL issues
+    if (
+      error.message?.includes("SSL") ||
+      error.message?.includes("TLS") ||
+      error.message?.includes("tlsv1")
+    ) {
+      console.error("MongoDB TLS/SSL Connection Error:");
+      console.error("  Error:", error.message);
+      console.error(
+        "  Connection URI format:",
+        isAtlasConnection ? "mongodb+srv:// (Atlas)" : "mongodb://"
+      );
+      console.error(
+        "  TLS Options:",
+        JSON.stringify(buildTlsOptions(), null, 2)
+      );
+      console.error("\n  Troubleshooting:");
+      console.error("    1. Verify your MongoDB URI is correct");
+      console.error("    2. For Atlas: Ensure your IP is whitelisted");
+      console.error(
+        "    3. For self-signed certs: Set MONGODB_ALLOW_INSECURE_TLS=true in development"
+      );
+      console.error(
+        "    4. Check Node.js version (requires >= 18 for TLS 1.2+)"
+      );
+    }
+    throw error;
+  });
+};
+
 let clientPromise: Promise<MongoClient>;
 
 if (process.env.NODE_ENV === "development") {
@@ -44,14 +106,13 @@ if (process.env.NODE_ENV === "development") {
   };
 
   if (!globalWithMongo._mongoClientPromise) {
-    client = new MongoClient(uri, options);
-    globalWithMongo._mongoClientPromise = client.connect();
+    clientPromise = createConnection();
+    globalWithMongo._mongoClientPromise = clientPromise;
   }
   clientPromise = globalWithMongo._mongoClientPromise;
 } else {
   // In production mode, it's best to not use a global variable.
-  client = new MongoClient(uri, options);
-  clientPromise = client.connect();
+  clientPromise = createConnection();
 }
 
 export default clientPromise;
