@@ -99,10 +99,8 @@ export interface SocketEvents {
   
   // Voice Chat - Server to Client
   VOICE_PEER_JOINED: (data: { roomCode: string; userId: string; peerId: string }) => void;
-  VOICE_OFFER: (data: { roomCode: string; offer: RTCSessionDescriptionInit; fromUserId: string; toUserId: string }) => void;
-  VOICE_ANSWER: (data: { roomCode: string; answer: RTCSessionDescriptionInit; fromUserId: string; toUserId: string }) => void;
-  VOICE_ICE_CANDIDATE: (data: { roomCode: string; candidate: RTCIceCandidateInit; fromUserId: string; toUserId: string }) => void;
-  VOICE_MUTE_TOGGLE: (data: { roomCode: string; userId: string; isMuted: boolean }) => void;
+  // Note: VOICE_OFFER, VOICE_ANSWER, VOICE_ICE_CANDIDATE, and VOICE_MUTE_TOGGLE are bidirectional
+  // and are defined above in the Client to Server section
   VOICE_PEER_LEFT: (data: { roomCode: string; userId: string }) => void;
 }
 

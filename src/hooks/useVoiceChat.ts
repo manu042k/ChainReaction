@@ -330,6 +330,7 @@ export const useVoiceChat = ({
       console.error("Failed to initialize PeerJS:", err);
       setError("Failed to initialize voice chat");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, roomCode, currentUserId, socket, emit, isConnected]);
 
   // Get microphone access
@@ -359,112 +360,6 @@ export const useVoiceChat = ({
       return false;
     }
   }, [isMuted]);
-
-  // Join voice chat
-  const joinVoiceChat = useCallback(async () => {
-    if (!enabled || isJoined) return;
-
-    const hasPerm = await checkPermission();
-    if (!hasPerm) return;
-
-    const gotMic = await getMicrophoneAccess();
-    if (!gotMic) return;
-
-    await initializePeer();
-    setIsJoined(true);
-    isJoinedRef.current = true;
-    hasInitialAnnouncementRef.current = false; // Reset when joining
-    setError(null);
-
-    // Process any queued peer joins
-    if (queuedPeerJoinsRef.current.length > 0) {
-      console.log(
-        `📋 Processing ${queuedPeerJoinsRef.current.length} queued peer joins`
-      );
-      const queued = queuedPeerJoinsRef.current;
-      queuedPeerJoinsRef.current = []; // Clear queue
-
-      // Process them after a short delay to ensure PeerJS is ready
-      setTimeout(() => {
-        queued.forEach(({ userId, peerId }) => {
-          const player = players.find((p) => p.userId === userId);
-          if (player && peerRef.current && localStreamRef.current) {
-            console.log(`🔗 Processing queued connection to ${userId}`);
-            connectToPeer(peerId, userId, player.name);
-          }
-        });
-      }, 500);
-    }
-  }, [enabled, isJoined, checkPermission, getMicrophoneAccess, initializePeer]);
-
-  // Internal cleanup function (doesn't update state)
-  const cleanupResources = useCallback(() => {
-    // Stop local stream
-    if (localStreamRef.current) {
-      localStreamRef.current.getTracks().forEach((track) => track.stop());
-      localStreamRef.current = null;
-    }
-
-    // Close all connections
-    connectionsRef.current.forEach((conn) => conn.close());
-    connectionsRef.current.clear();
-
-    incomingConnectionsRef.current.forEach((conn) => conn.close());
-    incomingConnectionsRef.current.clear();
-
-    // Clean up audio elements
-    audioElementsRef.current.forEach((audio) => {
-      audio.pause();
-      audio.srcObject = null;
-    });
-    audioElementsRef.current.clear();
-
-    // Destroy peer
-    if (peerRef.current) {
-      peerRef.current.destroy();
-      peerRef.current = null;
-    }
-  }, []);
-
-  // Store cleanup function in ref for stable access
-  cleanupRef.current = cleanupResources;
-
-  // Leave voice chat (public API - includes state updates)
-  const leaveVoiceChat = useCallback(() => {
-    cleanupResources();
-
-    // Notify server
-    if (socket && isConnected && roomCode && currentUserId) {
-      emit("VOICE_LEAVE", { roomCode, userId: currentUserId });
-    }
-
-    setIsJoined(false);
-    isJoinedRef.current = false;
-    hasInitialAnnouncementRef.current = false; // Reset when leaving
-    lastAnnouncedConnectionRef.current = null; // Reset connection tracking
-    setParticipants(new Map());
-  }, [roomCode, currentUserId, socket, emit, isConnected, cleanupResources]);
-
-  // Toggle mute
-  const toggleMute = useCallback(() => {
-    if (!localStreamRef.current) return;
-
-    const newMuted = !isMuted;
-    setIsMuted(newMuted);
-
-    localStreamRef.current.getAudioTracks().forEach((track) => {
-      track.enabled = !newMuted;
-    });
-
-    // Notify other players
-    if (socket && isConnected) {
-      emit("VOICE_MUTE_TOGGLE", {
-        roomCode,
-        userId: currentUserId,
-        isMuted: newMuted,
-      });
-    }
-  }, [isMuted, roomCode, currentUserId, socket, emit, isConnected]);
 
   // Connect to a peer
   const connectToPeer = useCallback(
@@ -688,8 +583,122 @@ export const useVoiceChat = ({
         console.error("Error connecting to peer:", err);
       }
     },
-    []
+    [currentUserId]
   );
+
+  // Join voice chat
+  const joinVoiceChat = useCallback(async () => {
+    if (!enabled || isJoined) return;
+
+    const hasPerm = await checkPermission();
+    if (!hasPerm) return;
+
+    const gotMic = await getMicrophoneAccess();
+    if (!gotMic) return;
+
+    await initializePeer();
+    setIsJoined(true);
+    isJoinedRef.current = true;
+    hasInitialAnnouncementRef.current = false; // Reset when joining
+    setError(null);
+
+    // Process any queued peer joins
+    if (queuedPeerJoinsRef.current.length > 0) {
+      console.log(
+        `📋 Processing ${queuedPeerJoinsRef.current.length} queued peer joins`
+      );
+      const queued = queuedPeerJoinsRef.current;
+      queuedPeerJoinsRef.current = []; // Clear queue
+
+      // Process them after a short delay to ensure PeerJS is ready
+      setTimeout(() => {
+        queued.forEach(({ userId, peerId }) => {
+          const player = players.find((p) => p.userId === userId);
+          if (player && peerRef.current && localStreamRef.current) {
+            console.log(`🔗 Processing queued connection to ${userId}`);
+            connectToPeer(peerId, userId, player.name);
+          }
+        });
+      }, 500);
+    }
+  }, [
+    enabled,
+    isJoined,
+    checkPermission,
+    getMicrophoneAccess,
+    initializePeer,
+    connectToPeer,
+    players,
+  ]);
+
+  // Internal cleanup function (doesn't update state)
+  const cleanupResources = useCallback(() => {
+    // Stop local stream
+    if (localStreamRef.current) {
+      localStreamRef.current.getTracks().forEach((track) => track.stop());
+      localStreamRef.current = null;
+    }
+
+    // Close all connections
+    connectionsRef.current.forEach((conn) => conn.close());
+    connectionsRef.current.clear();
+
+    incomingConnectionsRef.current.forEach((conn) => conn.close());
+    incomingConnectionsRef.current.clear();
+
+    // Clean up audio elements
+    audioElementsRef.current.forEach((audio) => {
+      audio.pause();
+      audio.srcObject = null;
+    });
+    audioElementsRef.current.clear();
+
+    // Destroy peer
+    if (peerRef.current) {
+      peerRef.current.destroy();
+      peerRef.current = null;
+    }
+  }, []);
+
+  // Store cleanup function in ref for stable access
+  cleanupRef.current = cleanupResources;
+
+  // Leave voice chat (public API - includes state updates)
+  const leaveVoiceChat = useCallback(() => {
+    cleanupResources();
+
+    // Notify server
+    if (socket && isConnected && roomCode && currentUserId) {
+      emit("VOICE_LEAVE", { roomCode, userId: currentUserId });
+    }
+
+    setIsJoined(false);
+    isJoinedRef.current = false;
+    hasInitialAnnouncementRef.current = false; // Reset when leaving
+    lastAnnouncedConnectionRef.current = null; // Reset connection tracking
+    setParticipants(new Map());
+  }, [roomCode, currentUserId, socket, emit, isConnected, cleanupResources]);
+
+  // Toggle mute
+  const toggleMute = useCallback(() => {
+    if (!localStreamRef.current) return;
+
+    const newMuted = !isMuted;
+    setIsMuted(newMuted);
+
+    localStreamRef.current.getAudioTracks().forEach((track) => {
+      track.enabled = !newMuted;
+    });
+
+    // Notify other players
+    if (socket && isConnected) {
+      emit("VOICE_MUTE_TOGGLE", {
+        roomCode,
+        userId: currentUserId,
+        isMuted: newMuted,
+      });
+    }
+  }, [isMuted, roomCode, currentUserId, socket, emit, isConnected]);
 
   // Set up socket event listeners (always listen, even before joining voice chat)
   useEffect(() => {
@@ -1005,6 +1014,7 @@ export const useVoiceChat = ({
     connectToPeer,
     on,
     off,
+    emit,
   ]);
 
   // Update participants when players change

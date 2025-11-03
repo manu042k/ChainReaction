@@ -1,0 +1,36 @@
+# Azure Container Apps deployment via Azure CLI
+# This is a reference file showing the deployment steps
+# Run: bash azure-deploy.sh
+
+name: Azure Container Apps Deployment
+
+# This file documents the Azure deployment configuration
+# For actual deployment, use azure-deploy.sh script
+
+# Resource Configuration:
+# - Resource Group: chainreaction-rg
+# - Location: eastus (or your preferred region)
+# - Container App Name: socket-server
+# - Environment: chainreaction-env
+# - Port: 3001
+
+# Required Environment Variables:
+# - SOCKET_PORT: 3001
+# - CLIENT_URL: Your Next.js application URL (e.g., https://your-app.azurewebsites.net)
+
+# Network Configuration:
+# - Ingress: External
+# - Protocol: HTTP (WebSocket support is built-in)
+# - Target Port: 3001
+
+# Scaling Configuration:
+# - Min Replicas: 1
+# - Max Replicas: 5
+# - CPU: 1.0
+# - Memory: 2.0Gi
+
+# Security Notes:
+# - Update CLIENT_URL to match your Next.js app domain
+# - Consider adding authentication if needed
+# - Use Azure Key Vault for sensitive environment variables
+
