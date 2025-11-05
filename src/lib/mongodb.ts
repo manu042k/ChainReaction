@@ -67,74 +67,9 @@ const options: MongoClientOptions = isAtlasConnection
 
 // Helper function to create connection with better error handling
 const createConnection = (): Promise<MongoClient> => {
-  // Log connection details for debugging (only show URI format, not credentials)
-  const uriPreview = uri.replace(/:[^:@]+@/, ":****@"); // Hide password
-  console.log("[MongoDB] Connecting...");
-  console.log(
-    "[MongoDB] URI format:",
-    isAtlasConnection ? "mongodb+srv:// (Atlas)" : "mongodb://"
-  );
-  console.log("[MongoDB] URI preview:", uriPreview);
-  console.log(
-    "[MongoDB] Connection options:",
-    JSON.stringify(
-      {
-        ...options,
-        // Don't log sensitive info, just show what we're using
-        maxPoolSize: options.maxPoolSize,
-        serverSelectionTimeoutMS: options.serverSelectionTimeoutMS,
-        tls: (options as any).tls,
-        tlsAllowInvalidCertificates: (options as any)
-          .tlsAllowInvalidCertificates,
-        tlsAllowInvalidHostnames: (options as any).tlsAllowInvalidHostnames,
-      },
-      null,
-      2
-    )
-  );
-
   const mongoClient = new MongoClient(uri, options);
 
   return mongoClient.connect().catch((error) => {
-    // Provide helpful error messages for common TLS/SSL issues
-    const isTlsError =
-      error.message?.includes("SSL") ||
-      error.message?.includes("TLS") ||
-      error.message?.includes("tlsv1") ||
-      error.cause?.message?.includes("SSL") ||
-      error.cause?.message?.includes("TLS") ||
-      error.cause?.message?.includes("tlsv1");
-
-    if (isTlsError) {
-      console.error("\n==========================================");
-      console.error("MongoDB TLS/SSL Connection Error:");
-      console.error("==========================================");
-      console.error("Error:", error.message);
-      if (error.cause) {
-        console.error("Cause:", error.cause.message);
-      }
-      console.error(
-        "Connection type:",
-        isAtlasConnection ? "mongodb+srv:// (Atlas)" : "mongodb://"
-      );
-      console.error("TLS Options:", JSON.stringify(tlsOptions, null, 2));
-      console.error("\nTroubleshooting steps:");
-      console.error("  1. Verify your MongoDB URI is correct");
-      console.error(
-        "  2. For Atlas: Ensure your IP is whitelisted in Atlas Network Access"
-      );
-      console.error(
-        "  3. Check Node.js version: node -v (requires >= 18 for TLS 1.2+)"
-      );
-      console.error("  4. Try removing any tls=true or ssl=true from your URI");
-      console.error(
-        "  5. For self-signed certs (dev only): Set MONGODB_ALLOW_INSECURE_TLS=true"
-      );
-      console.error(
-        "  6. Check if your network/firewall is blocking TLS connections"
-      );
-      console.error("==========================================\n");
-    }
     throw error;
   });
 };

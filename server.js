@@ -18,7 +18,6 @@ app.prepare().then(() => {
       const parsedUrl = parse(req.url, true);
       await handle(req, res, parsedUrl);
     } catch (err) {
-      console.error('Error occurred handling', req.url, err);
       res.statusCode = 500;
       res.end('internal server error');
     }
@@ -80,7 +79,6 @@ app.prepare().then(() => {
           }
         }
       } catch (error) {
-        console.error('Error joining room:', error);
         socket.emit('ERROR', { message: 'Failed to join room' });
       }
     });
@@ -109,7 +107,6 @@ app.prepare().then(() => {
         socket.emit('ROOM_LEFT', { roomCode, playerId: userId });
         socket.to(roomCode).emit('PLAYER_DISCONNECTED', { roomCode, playerId: userId });
       } catch (error) {
-        console.error('Error leaving room:', error);
         socket.emit('ERROR', { message: 'Failed to leave room' });
       }
     });

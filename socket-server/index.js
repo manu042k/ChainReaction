@@ -256,7 +256,6 @@ io.on('connection', (socket) => {
       }
 
     } catch (error) {
-      console.error('Error joining room:', error);
       socket.emit('ERROR', { message: 'Failed to join room' });
     }
   });
@@ -276,7 +275,6 @@ io.on('connection', (socket) => {
       socket.to(roomCode).emit('PLAYER_DISCONNECTED', { roomCode, playerId: userId });
 
     } catch (error) {
-      console.error('Error leaving room:', error);
       socket.emit('ERROR', { message: 'Failed to leave room' });
     }
   });
@@ -313,7 +311,6 @@ io.on('connection', (socket) => {
       io.to(roomCode).emit('GAME_STARTED', { roomCode, gameState });
 
     } catch (error) {
-      console.error('Error starting game:', error);
       socket.emit('ERROR', { message: 'Failed to start game' });
     }
   });
@@ -344,7 +341,6 @@ io.on('connection', (socket) => {
       io.to(roomCode).emit('GAME_STATE_UPDATED', { roomCode, gameState: state });
 
     } catch (error) {
-      console.error('Error making move:', error);
       socket.emit('ERROR', { message: 'Failed to make move' });
     }
   });
@@ -353,12 +349,10 @@ io.on('connection', (socket) => {
   socket.on('VOICE_JOIN', (data) => {
     try {
       const { roomCode, userId, peerId } = data;
-      console.log(`[VOICE] User ${userId} joining voice in room ${roomCode} with peerId ${peerId}`);
       
       // Ensure socket is in the room (in case they joined voice before room)
       if (!socket.rooms.has(roomCode)) {
         socket.join(roomCode);
-        console.log(`[VOICE] Socket added to room ${roomCode}`);
       }
       
       // Broadcast to other players in room that this user wants to join voice
@@ -367,9 +361,7 @@ io.on('connection', (socket) => {
         userId,
         peerId,
       });
-      console.log(`[VOICE] Broadcasted VOICE_PEER_JOINED for ${userId} to room ${roomCode}`);
     } catch (error) {
-      console.error('Error in VOICE_JOIN:', error);
     }
   });
 
@@ -384,7 +376,6 @@ io.on('connection', (socket) => {
         toUserId,
       });
     } catch (error) {
-      console.error('Error in VOICE_OFFER:', error);
     }
   });
 
@@ -399,7 +390,6 @@ io.on('connection', (socket) => {
         toUserId,
       });
     } catch (error) {
-      console.error('Error in VOICE_ANSWER:', error);
     }
   });
 
@@ -414,7 +404,6 @@ io.on('connection', (socket) => {
         toUserId,
       });
     } catch (error) {
-      console.error('Error in VOICE_ICE_CANDIDATE:', error);
     }
   });
 
@@ -428,7 +417,6 @@ io.on('connection', (socket) => {
         isMuted,
       });
     } catch (error) {
-      console.error('Error in VOICE_MUTE_TOGGLE:', error);
     }
   });
 
@@ -441,7 +429,6 @@ io.on('connection', (socket) => {
         userId,
       });
     } catch (error) {
-      console.error('Error in VOICE_LEAVE:', error);
     }
   });
 

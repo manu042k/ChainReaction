@@ -70,7 +70,6 @@ export const useVoiceChat = ({
       setHasPermission(true);
       return true;
     } catch (err) {
-      console.error("Microphone permission denied:", err);
       setHasPermission(false);
       setError("Microphone permission is required for voice chat");
       return false;
@@ -84,7 +83,6 @@ export const useVoiceChat = ({
     try {
       // Check WebSocket support
       if (typeof WebSocket === "undefined") {
-        console.error("❌ WebSocket not supported in this browser");
         setError(
           "Your browser does not support WebSocket connections required for voice chat."
         );
@@ -192,7 +190,6 @@ export const useVoiceChat = ({
           try {
             peer.reconnect();
           } catch (reconnectErr) {
-            console.error("Failed to reconnect PeerJS:", reconnectErr);
           }
         }
       });
@@ -203,8 +200,6 @@ export const useVoiceChat = ({
       });
 
       peer.on("error", (err: any) => {
-        console.error("PeerJS error:", err);
-
         // Set error message based on error type
         let errorMsg = `Voice connection error: ${
           err.message || "Unknown error"
@@ -262,17 +257,12 @@ export const useVoiceChat = ({
         incomingConnectionsRef.current.set(remoteUserId, call);
 
         call.on("error", (err: any) => {
-          console.error("Incoming call error:", err);
         });
 
         call.on("close", () => {});
 
         // Handle remote audio stream
         call.on("stream", (remoteStream: MediaStream) => {
-          console.log(
-            `✅ Received audio stream from ${remoteUserId}`,
-            remoteStream
-          );
 
           // Clean up existing audio element if any
           const existingAudio = audioElementsRef.current.get(remoteUserId);
@@ -327,7 +317,6 @@ export const useVoiceChat = ({
         });
       });
     } catch (err) {
-      console.error("Failed to initialize PeerJS:", err);
       setError("Failed to initialize voice chat");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -354,7 +343,6 @@ export const useVoiceChat = ({
 
       return true;
     } catch (err) {
-      console.error("Failed to access microphone:", err);
       setError("Failed to access microphone. Please check permissions.");
       setHasPermission(false);
       return false;
@@ -368,35 +356,17 @@ export const useVoiceChat = ({
 
       // Don't connect to ourselves
       if (remoteUserId === currentUserId) {
-        console.log("⚠️ Skipping self-connection");
         return;
       }
 
       // Check if already connected
       if (connectionsRef.current.has(remoteUserId)) {
-        console.log("⚠️ Already connected to", remoteUserId);
         return;
       }
 
       try {
-        console.log(
-          `📞 Creating call: peerId=${peerId}, remoteUserId=${remoteUserId}`
-        );
-        console.log(
-          `📞 Local stream tracks:`,
-          localStreamRef.current.getTracks().length
-        );
-
-        console.log(`📞 Attempting to call peer: ${peerId}`);
-        console.log(`📞 Our PeerJS ID: ${peerRef.current.id}`);
-        console.log(`📞 PeerJS open/connected: ${peerRef.current.open}`);
-        console.log(`📞 PeerJS destroyed: ${peerRef.current.destroyed}`);
-
         // Verify peer is ready - if not, queue the connection
         if (!peerRef.current.open) {
-          console.warn(
-            `⏳ PeerJS not open yet, queueing connection to ${remoteUserId}`
-          );
           // Check if already queued
           const alreadyQueued = queuedConnectionsRef.current.some(
             (q) => q.remoteUserId === remoteUserId
@@ -407,9 +377,6 @@ export const useVoiceChat = ({
               remoteUserId,
               remoteUserName,
             });
-            console.log(
-              `📋 Queued connection to ${remoteUserId}. Will connect when PeerJS opens.`
-            );
           }
           return;
         }
@@ -417,32 +384,17 @@ export const useVoiceChat = ({
         const call = peerRef.current.call(peerId, localStreamRef.current);
 
         if (!call) {
-          console.error("❌ Failed to create call to peer:", peerId);
           return;
         }
 
         connectionsRef.current.set(remoteUserId, call);
-        console.log(
-          `✅ Call object created for ${remoteUserId}, waiting for stream...`
-        );
-        console.log(`📞 Call peer ID: ${call.peer}`);
-        console.log(`📞 Call metadata:`, call.metadata);
 
         // Log connection state changes
         if (call.peerConnection) {
-          console.log(
-            `📞 PeerConnection state: ${call.peerConnection.connectionState}`
-          );
           call.peerConnection.onconnectionstatechange = () => {
-            console.log(
-              `📞 Connection state changed: ${call.peerConnection?.connectionState}`
-            );
           };
 
           call.peerConnection.oniceconnectionstatechange = () => {
-            console.log(
-              `📞 ICE connection state: ${call.peerConnection?.iceConnectionState}`
-            );
           };
         }
 
@@ -462,9 +414,6 @@ export const useVoiceChat = ({
         // Add timeout to detect stuck connections
         let connectionTimeout: NodeJS.Timeout | null = setTimeout(() => {
           if (!audioElementsRef.current.has(remoteUserId)) {
-            console.warn(
-              `⚠️ Connection to ${remoteUserId} timed out after 10 seconds`
-            );
             setParticipants((prev) => {
               const updated = new Map(prev);
               const participant = updated.get(remoteUserId);
@@ -482,7 +431,6 @@ export const useVoiceChat = ({
 
         // Log all call events for debugging
         call.on("error", (err: any) => {
-          console.error(`❌ Call error for ${remoteUserId}:`, err);
           if (connectionTimeout) clearTimeout(connectionTimeout);
           setParticipants((prev) => {
             const updated = new Map(prev);
@@ -493,7 +441,6 @@ export const useVoiceChat = ({
         });
 
         call.on("close", () => {
-          console.log(`🔌 Call closed for ${remoteUserId}`);
           if (connectionTimeout) clearTimeout(connectionTimeout);
           connectionsRef.current.delete(remoteUserId);
           audioElementsRef.current.delete(remoteUserId);
@@ -512,12 +459,6 @@ export const useVoiceChat = ({
 
         // Handle remote audio stream
         call.on("stream", (remoteStream: MediaStream) => {
-          console.log(
-            `✅ Received audio stream from ${remoteUserId}`,
-            remoteStream
-          );
-          console.log(`📊 Stream tracks:`, remoteStream.getTracks().length);
-          console.log(`📊 Audio tracks:`, remoteStream.getAudioTracks().length);
 
           // Clear connection timeout since we got the stream
           if (connectionTimeout) {
@@ -539,11 +480,9 @@ export const useVoiceChat = ({
 
           // Ensure audio plays (autoplay may be blocked by browser)
           audio.play().catch((err) => {
-            console.error("Error playing remote audio:", err);
             // Some browsers require user interaction, try again later
             setTimeout(() => {
               audio.play().catch(() => {
-                console.warn("Audio playback still blocked for", remoteUserId);
               });
             }, 100);
           });
@@ -560,7 +499,6 @@ export const useVoiceChat = ({
               isConnected: true, // Mark as connected
               audioElement: audio,
             });
-            console.log(`✅ Updated participant ${remoteUserId} as connected`);
             return updated;
           });
         });
@@ -576,11 +514,9 @@ export const useVoiceChat = ({
         });
 
         call.on("error", (err: any) => {
-          console.error(`❌ Outgoing call error to ${remoteUserId}:`, err);
           connectionsRef.current.delete(remoteUserId);
         });
       } catch (err) {
-        console.error("Error connecting to peer:", err);
       }
     },
     [currentUserId]
@@ -604,9 +540,6 @@ export const useVoiceChat = ({
 
     // Process any queued peer joins
     if (queuedPeerJoinsRef.current.length > 0) {
-      console.log(
-        `📋 Processing ${queuedPeerJoinsRef.current.length} queued peer joins`
-      );
       const queued = queuedPeerJoinsRef.current;
       queuedPeerJoinsRef.current = []; // Clear queue
 
@@ -615,7 +548,6 @@ export const useVoiceChat = ({
         queued.forEach(({ userId, peerId }) => {
           const player = players.find((p) => p.userId === userId);
           if (player && peerRef.current && localStreamRef.current) {
-            console.log(`🔗 Processing queued connection to ${userId}`);
             connectToPeer(peerId, userId, player.name);
           }
         });
@@ -710,25 +642,13 @@ export const useVoiceChat = ({
       userId: string;
       peerId: string;
     }) => {
-      console.log("🔔 VOICE_PEER_JOINED event received:", data);
-      console.log("🔍 Debug: Current userId =", currentUserId);
-      console.log("🔍 Debug: Remote userId =", data.userId);
-      console.log("🔍 Debug: Same user?", data.userId === currentUserId);
-
       // Skip if wrong room
       if (data.roomCode !== roomCode) {
-        console.log("⚠️ Ignoring peer joined (wrong room)");
         return;
       }
 
       // Skip if same user (can't voice chat with yourself)
       if (data.userId === currentUserId) {
-        console.log(
-          "⚠️ Ignoring peer joined - same user detected. Voice chat requires different users!"
-        );
-        console.log(
-          "💡 Tip: Open the game in a different browser or use an incognito window with a different account"
-        );
         setError(
           "Cannot connect: Same user detected. Voice chat requires different users/accounts."
         );
@@ -737,7 +657,6 @@ export const useVoiceChat = ({
 
       // If we haven't joined voice chat yet, queue this announcement
       if (!isJoinedRef.current || !peerRef.current) {
-        console.log("📋 Queueing peer join (not ready yet):", data.userId);
         queuedPeerJoinsRef.current.push({
           userId: data.userId,
           peerId: data.peerId,
@@ -747,9 +666,6 @@ export const useVoiceChat = ({
 
       // Find player info
       const player = players.find((p) => p.userId === data.userId);
-      console.log("👤 Found player:", player);
-      console.log("🔌 PeerJS ref available:", !!peerRef.current);
-      console.log("🎤 Local stream available:", !!localStreamRef.current);
 
       if (player && peerRef.current) {
         // Add to participants list
@@ -768,9 +684,6 @@ export const useVoiceChat = ({
         });
 
         // Connect to this peer
-        console.log(
-          `🔗 Attempting to connect to peer ${data.userId} with peerId ${data.peerId}`
-        );
         connectToPeer(data.peerId, data.userId, player.name || "Unknown");
       }
     };
@@ -844,7 +757,6 @@ export const useVoiceChat = ({
           const connectionId = `${peerId}_${socket.id}`;
           // Only announce if this is a new connection session
           if (lastAnnouncedConnectionRef.current !== connectionId) {
-            console.log("🔄 Re-announcing voice join after socket reconnect");
             emit("VOICE_JOIN", {
               roomCode,
               userId: currentUserId,
@@ -880,7 +792,6 @@ export const useVoiceChat = ({
         const peerId = peerRef.current.id;
         const connectionId = `${peerId}_${socket.id}`;
         if (lastAnnouncedConnectionRef.current !== connectionId) {
-          console.log("📢 Announcing voice join on initial socket connection");
           emit("VOICE_JOIN", {
             roomCode,
             userId: currentUserId,
@@ -902,16 +813,12 @@ export const useVoiceChat = ({
       userId: string;
       peerId: string;
     }) => {
-      console.log("🔔 VOICE_PEER_JOINED event received:", data);
-
       if (data.roomCode !== roomCode || data.userId === currentUserId) {
-        console.log("⚠️ Ignoring peer joined (wrong room or self)");
         return;
       }
 
       // If we haven't joined voice chat yet, queue this announcement
       if (!isJoined || !peerRef.current) {
-        console.log("📋 Queueing peer join (not ready yet):", data.userId);
         queuedPeerJoinsRef.current.push({
           userId: data.userId,
           peerId: data.peerId,
@@ -921,9 +828,6 @@ export const useVoiceChat = ({
 
       // Find player info
       const player = players.find((p) => p.userId === data.userId);
-      console.log("👤 Found player:", player);
-      console.log("🔌 PeerJS ref available:", !!peerRef.current);
-      console.log("🎤 Local stream available:", !!localStreamRef.current);
 
       if (player && peerRef.current) {
         // Add to participants list
@@ -942,9 +846,6 @@ export const useVoiceChat = ({
         });
 
         // Connect to this peer
-        console.log(
-          `🔗 Attempting to connect to peer ${data.userId} with peerId ${data.peerId}`
-        );
         connectToPeer(data.peerId, data.userId, player.name || "Unknown");
       }
     };
@@ -1088,7 +989,6 @@ export const useVoiceChat = ({
     audioElementsRef.current.forEach((audio, userId) => {
       if (audio.paused) {
         audio.play().catch((err) => {
-          console.warn(`Failed to play audio for ${userId}:`, err);
         });
       }
     });

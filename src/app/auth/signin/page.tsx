@@ -12,7 +12,6 @@ export default function SignIn() {
     try {
       await signIn(provider, { callbackUrl: "/" });
     } catch (error) {
-      console.error("Sign in error:", error);
     } finally {
       setIsLoading(false);
     }

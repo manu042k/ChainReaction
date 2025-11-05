@@ -82,7 +82,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ room: createdRoom }, { status: 201 });
   } catch (error) {
-    console.error("Error creating room:", error);
     return NextResponse.json(
       { error: "Failed to create room" },
       { status: 500 }
@@ -113,7 +112,6 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ room });
   } catch (error) {
-    console.error("Error fetching room:", error);
     return NextResponse.json(
       { error: "Failed to fetch room" },
       { status: 500 }

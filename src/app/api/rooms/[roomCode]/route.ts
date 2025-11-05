@@ -76,7 +76,6 @@ export async function PUT(
     const updatedRoom = await roomsCollection.findOne({ roomCode });
     return NextResponse.json({ room: updatedRoom });
   } catch (error) {
-    console.error("Error joining room:", error);
     return NextResponse.json({ error: "Failed to join room" }, { status: 500 });
   }
 }
@@ -141,7 +140,6 @@ export async function DELETE(
 
     return NextResponse.json({ message: "Left room successfully" });
   } catch (error) {
-    console.error("Error leaving room:", error);
     return NextResponse.json(
       { error: "Failed to leave room" },
       { status: 500 }

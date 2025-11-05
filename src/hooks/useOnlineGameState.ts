@@ -48,7 +48,6 @@ export const useOnlineGameState = () => {
 
         if (!response.ok) {
           const errorData = await response.json();
-          console.error("Room creation error:", errorData);
           throw new Error(errorData.error || "Failed to create room");
         }
 
@@ -67,7 +66,6 @@ export const useOnlineGameState = () => {
         }
         return room;
       } catch (err) {
-        console.error("Room creation failed:", err);
         setError(err instanceof Error ? err.message : "Failed to create room");
         return null;
       } finally {
@@ -194,7 +192,6 @@ export const useOnlineGameState = () => {
       setCurrentPlayer(null);
       setGameState(null);
     } catch (err) {
-      console.error("Error leaving room:", err);
     }
   }, [currentRoom, session, socket, emit]);
 

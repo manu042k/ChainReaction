@@ -12,7 +12,7 @@ export const useSocket = () => {
     // Initialize socket connection
     const socketInstance = io(
       process.env.NODE_ENV === "production"
-        ? process.env.NEXT_PUBLIC_SOCKET_SERVER_URL 
+        ? process.env.NEXT_PUBLIC_SOCKET_SERVER_URL
         : "http://localhost:3001",
       {
         autoConnect: true,
@@ -30,13 +30,11 @@ export const useSocket = () => {
 
     // Connection event handlers
     socketInstance.on("connect", () => {
-      console.log("✅ Socket.IO connected");
       setIsConnected(true);
       setError(null);
     });
 
     socketInstance.on("disconnect", (reason) => {
-      console.log("⚠️ Socket.IO disconnected:", reason);
       setIsConnected(false);
       // Only set error if it's not a normal disconnect
       if (reason !== "io client disconnect") {
@@ -45,26 +43,19 @@ export const useSocket = () => {
     });
 
     socketInstance.on("reconnect", (attemptNumber) => {
-      console.log("🔄 Socket.IO reconnected after", attemptNumber, "attempts");
       setIsConnected(true);
       setError(null);
     });
 
-    socketInstance.on("reconnect_attempt", (attemptNumber) => {
-      console.log("🔄 Attempting to reconnect... (attempt", attemptNumber, ")");
-    });
+    socketInstance.on("reconnect_attempt", (attemptNumber) => {});
 
-    socketInstance.on("reconnect_error", (err) => {
-      console.error("❌ Socket.IO reconnection error:", err);
-    });
+    socketInstance.on("reconnect_error", (err) => {});
 
     socketInstance.on("reconnect_failed", () => {
-      console.error("❌ Socket.IO reconnection failed");
       setError("Failed to reconnect to server");
     });
 
     socketInstance.on("connect_error", (err) => {
-      console.error("❌ Socket.IO connection error:", err);
       // Don't set error immediately - let reconnection handle it
       if (!socketInstance.active) {
         setError(err.message);
@@ -72,7 +63,6 @@ export const useSocket = () => {
     });
 
     socketInstance.on("error", (err) => {
-      console.error("❌ Socket.IO error:", err);
       setError(err.message || "Socket error");
     });
 
